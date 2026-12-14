@@ -1,0 +1,174 @@
+body.doctor-review-page {
+    background-color: #f5f8f6;
+    background-image: var(--motif-background);
+    background-position: left top;
+    background-repeat: repeat;
+    background-size: 320px auto;
+}
+
+.doctor-review-screen {
+    position: relative;
+    overflow: hidden;
+    background: #fcfdfd;
+}
+
+.doctor-review-screen::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: var(--consultation-pattern) left top / 144px 72px repeat;
+    content: '';
+    opacity: .12;
+    pointer-events: none;
+}
+
+.doctor-review-header {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 119px;
+    padding: 24px 22px 10px;
+    border-radius: 0 0 27px 27px;
+    background: var(--header-gradient);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 22%);
+    color: #fff;
+}
+
+.doctor-review-titlebar {
+    display: grid;
+    height: 45px;
+    grid-template-columns: 34px 1fr 34px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.doctor-review-titlebar a { display: inline-flex; width: 30px; height: 30px; align-items: center; color: #fff; }
+.doctor-review-titlebar svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.doctor-review-titlebar h1 { margin: 0; color: #fff; font: 700 18px/1.3 'Plus Jakarta Sans', sans-serif; text-align: center; }
+
+.doctor-review-content {
+    position: absolute;
+    z-index: 1;
+    inset: 119px 0 calc(78px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    padding: 20px 22px 28px;
+    scrollbar-width: none;
+}
+
+.doctor-review-content::-webkit-scrollbar { display: none; }
+
+.doctor-review-summary {
+    display: flex;
+    min-height: 93px;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 14px;
+    border: 1px solid #e0e7f0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgb(22 36 64 / 8%);
+}
+
+.doctor-review-summary > img { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 13px; object-fit: cover; object-position: center 18%; }
+.doctor-review-summary h2 { margin: 0; color: #162440; font: 700 16px/1.35 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-summary p { margin: 3px 0 5px; color: #536179; font: 400 12px/1.4 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-summary span { color: #865a0b; font-size: 14px; }
+.doctor-review-summary strong { color: #865a0b; font: 700 13px/1.3 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-summary strong small { color: #536179; font-size: 11px; font-weight: 500; }
+
+.doctor-review-form { margin-top: 28px; }
+.doctor-review-rating-field { margin: 0; padding: 0; border: 0; text-align: center; }
+.doctor-review-rating-field legend { width: 100%; margin-bottom: 13px; color: #162440; font: 600 15px/1.5 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-rating-inputs { display: inline-flex; flex-direction: row-reverse; gap: 9px; }
+.doctor-review-rating-inputs input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.doctor-review-rating-inputs label { color: #d9dee8; cursor: pointer; font: 400 37px/1 'Plus Jakarta Sans', sans-serif; transition: color .12s ease, transform .12s ease; }
+.doctor-review-rating-inputs label:hover,
+.doctor-review-rating-inputs label:hover ~ label,
+.doctor-review-rating-inputs input:checked + label,
+.doctor-review-rating-inputs input:checked ~ label { color: #f9ca53; }
+.doctor-review-rating-inputs label:hover { transform: translateY(-2px); }
+.doctor-review-rating-inputs input:focus-visible + label { outline: 2px solid #162440; outline-offset: 3px; border-radius: 4px; }
+
+.doctor-review-comment-field { position: relative; margin-top: 29px; }
+.doctor-review-comment-field > label { display: block; margin-bottom: 9px; color: #162440; font: 700 15px/1.4 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-comment-field textarea { display: block; width: 100%; min-height: 151px; resize: vertical; padding: 13px 14px 28px; border: 1px solid #c8d2e0; border-radius: 12px; outline: none; background: #fff; color: #162440; font: 400 13px/1.55 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-comment-field textarea::placeholder { color: #8994a6; }
+.doctor-review-comment-field textarea:focus { border-color: #536179; box-shadow: 0 0 0 3px rgb(83 97 121 / 13%); }
+.doctor-review-comment-field textarea.has-error { border-color: #df6767; }
+.doctor-review-counter { position: absolute; right: 12px; bottom: 11px; color: #8994a6; font: 500 10px/1 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-error { margin: 7px 0 0; color: #c83232; font: 500 12px/1.45 'Plus Jakarta Sans', sans-serif; text-align: left; }
+.doctor-review-rating-field > .doctor-review-error { text-align: center; }
+
+.doctor-review-primary {
+    display: inline-flex;
+    width: 100%;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 23px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: #d5ff4c;
+    box-shadow: 0 3px 8px rgb(22 36 64 / 13%);
+    color: #162440;
+    font: 700 14px/1.2 'Plus Jakarta Sans', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.doctor-review-primary:hover { background: #c8f13c; }
+.doctor-review-primary:focus-visible { outline: 3px solid #865a0b; outline-offset: 3px; }
+
+.doctor-review-confirm { width: min(340px, calc(100% - 38px)); margin: auto; padding: 24px 22px 20px; border: 1px solid #e0e7f0; border-radius: 22px; background: #fff; color: #162440; text-align: center; box-shadow: 0 16px 50px rgb(11 21 55 / 25%); }
+.doctor-review-confirm::backdrop { background: rgb(12 20 51 / 52%); backdrop-filter: blur(2px); }
+.doctor-review-confirm-star { display: grid; width: 48px; height: 48px; place-items: center; margin: 0 auto 12px; border-radius: 50%; background: #fff4ca; color: #f0b82e; font-size: 26px; }
+.doctor-review-confirm h2 { margin: 0 0 7px; font: 700 18px/1.35 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-confirm p { margin: 0; color: #536179; font: 400 13px/1.55 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 21px; }
+.doctor-review-confirm-actions button { min-height: 42px; border: 1px solid #d1d8e3; border-radius: 10px; background: #fff; color: #162440; font: 700 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.doctor-review-confirm-actions button:last-child { border-color: #d5ff4c; background: #d5ff4c; }
+
+.doctor-review-success { display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; padding: 12px 4px; text-align: center; }
+.doctor-review-success-icon { display: grid; width: 76px; height: 76px; place-items: center; margin-bottom: 19px; border-radius: 50%; background: #e9f5e9; color: #52a56a; }
+.doctor-review-success-icon svg { width: 37px; height: 37px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.doctor-review-success h2 { max-width: 290px; margin: 0; color: #162440; font: 700 20px/1.35 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-success > p { max-width: 290px; margin: 10px 0 19px; color: #536179; font: 400 13px/1.55 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-stars { display: flex; gap: 4px; color: #d9dee8; font: 400 22px/1 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-stars .is-filled { color: #f9ca53; }
+.doctor-review-stars--large { gap: 8px; font-size: 30px; }
+.doctor-review-success blockquote { width: 100%; margin: 20px 0 0; padding: 15px; border-radius: 13px; background: #f4f6fa; color: #162440; font: 400 13px/1.6 'Plus Jakarta Sans', sans-serif; text-align: left; }
+.doctor-review-success .doctor-review-primary { margin-top: 27px; background: #121b4e; color: #fff; }
+
+.doctor-review-section-title { margin: 22px 0 12px; color: #162440; font: 700 16px/1.4 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-list { display: grid; gap: 12px; }
+.doctor-review-item { padding: 14px; border: 1px solid #e0e7f0; border-radius: 14px; background: #fff; }
+.doctor-review-item-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.doctor-review-item-heading strong { color: #162440; font: 700 13px/1.4 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-item-heading time { color: #8994a6; font: 500 10px/1.5 'Plus Jakarta Sans', sans-serif; white-space: nowrap; }
+.doctor-review-item .doctor-review-stars { margin-top: 8px; font-size: 18px; }
+.doctor-review-item > p { margin: 9px 0 0; color: #536179; font: 400 12px/1.6 'Plus Jakarta Sans', sans-serif; overflow-wrap: anywhere; }
+.doctor-review-empty { padding: 38px 15px; color: #536179; text-align: center; }
+.doctor-review-empty > span { color: #f0b82e; font-size: 39px; }
+.doctor-review-empty h3 { margin: 8px 0; color: #162440; font: 700 16px 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-empty p { margin: 0; font: 400 12px/1.5 'Plus Jakarta Sans', sans-serif; }
+.doctor-review-pagination { margin-top: 18px; }
+
+.consultation-history-card { height: 183px; padding-bottom: 28px; }
+.consultation-history-time { bottom: 9px; }
+.consultation-history-open { position: absolute; bottom: 8px; right: 13px; color: #162440; font: 700 10px/1.3 'Plus Jakarta Sans', sans-serif; text-decoration: underline; text-underline-offset: 2px; }
+.consultation-history-open:focus-visible,
+.consultation-review-link:focus-visible { outline: 2px solid #865a0b; outline-offset: 3px; }
+.consultation-review-link { position: absolute; right: 12px; top: 67px; display: inline-flex; min-height: 24px; align-items: center; padding: 3px 9px; border-radius: 999px; background: #d5ff4c; color: #162440; font: 700 10px/1 'Plus Jakarta Sans', sans-serif; text-decoration: none; }
+.consultation-history-card h2 { max-width: calc(100% - 130px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doctor-rating { width: auto; min-width: 66px; padding: 0 7px; text-decoration: none; }
+.doctor-rating:focus-visible { outline: 2px solid #865a0b; outline-offset: 3px; }
+
+@media (min-width: 760px) {
+    .doctor-review-page .doctor-review-screen { width: min(100%, 980px); }
+    .doctor-review-page .doctor-review-content { right: auto; left: 50%; width: min(100%, 640px); padding-right: 30px; padding-left: 30px; transform: translateX(-50%); }
+    .doctor-review-page .doctor-review-form { margin-top: 34px; }
+    .doctor-review-page .doctor-review-comment-field textarea { min-height: 180px; }
+    .doctor-review-page .doctor-review-primary { min-height: 52px; }
+    .doctor-review-page .doctor-review-header { border-radius: 0 0 18px 18px; }
+}

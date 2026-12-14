@@ -12,7 +12,11 @@ class HistoryController extends Controller
     {
         return view('riwayat', [
             'orders' => $request->user()->orders()->with('items.product')->latest()->get(),
-            'consultations' => $request->user()->consultations()->with(['messages' => fn ($query) => $query->latest()->limit(1)])->latest()->get(),
+            'consultations' => $request->user()->consultations()
+                ->with(['messages' => fn ($query) => $query->latest()->limit(1), 'doctorReview'])
+                ->withExists(['messages as has_doctor_reply' => fn ($query) => $query->where('sender_type', 'doctor')])
+                ->latest()
+                ->get(),
         ]);
     }
 

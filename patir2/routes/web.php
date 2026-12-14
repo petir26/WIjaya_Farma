@@ -11,6 +11,8 @@ use App\Http\Controllers\Client\OrderController;
 use App\Http\Controllers\Client\ProfileController;
 use App\Http\Controllers\Client\PrescriptionController;
 use App\Http\Controllers\Client\ReviewController;
+use App\Http\Controllers\Client\DoctorReviewController;
+use App\Models\DoctorReview;
 use App\Http\Controllers\Doctor\ConsultationController as DoctorConsultationController;
 use App\Http\Controllers\Doctor\ProfileController as DoctorProfileController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
@@ -78,11 +80,22 @@ Route::middleware(['auth', 'admin.interface'])->group(function () {
         return app(ProfileController::class)->show($request);
     })->name('profil');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profil.update');
-    Route::get('/konsultasi', fn (Request $request) => match ($request->user()->role) {
-        'admin' => redirect()->route('admin.toko'),
-        'doctor', 'dokter' => redirect()->route('doctor.consultations.index'),
-        default => view('konsultasi'),
-    })->name('konsultasi');
+Route::get('/konsultasi', function (Request $request) {
+    if ($request->user()->role === 'admin') {
+        return redirect()->route('admin.toko');
+    }
+    if (in_array($request->user()->role, ['doctor', 'dokter'], true)) {
+        return redirect()->route('doctor.consultations.index');
+    }
+
+    $doctorReviews = DoctorReview::query()
+        ->selectRaw('doctor_name, AVG(rating) as average_rating, COUNT(*) as review_count')
+        ->groupBy('doctor_name')
+        ->get()
+        ->keyBy('doctor_name');
+
+    return view('konsultasi', compact('doctorReviews'));
+})->name('konsultasi');
     Route::get('/riwayat', [HistoryController::class, 'index'])->name('riwayat');
     Route::get('/riwayat/{order}', [HistoryController::class, 'showOrder'])->whereNumber('order')->name('riwayat.detail');
     Route::view('/customer-service', 'customer-service')->name('customer-service');
@@ -124,6 +137,8 @@ Route::middleware(['auth', 'admin.interface'])->group(function () {
         Route::get('/consultations', [ConsultationController::class, 'index'])->name('consultations.index');
         Route::post('/consultations', [ConsultationController::class, 'store'])->name('consultations.store');
         Route::get('/consultations/{consultation}', [ConsultationController::class, 'show'])->name('consultations.show');
+        Route::get('/consultations/{consultation}/review', [DoctorReviewController::class, 'create'])->name('consultations.reviews.create');
+        Route::post('/consultations/{consultation}/review', [DoctorReviewController::class, 'store'])->name('consultations.reviews.store');
         Route::get('/consultation-messages/{message}/attachment', [ConsultationController::class, 'attachment'])->name('consultations.messages.attachment');
         Route::post('/consultations/{consultation}/messages', [ConsultationController::class, 'sendMessage'])->name('consultations.messages.store');
         Route::delete('/consultations/{consultation}', [ConsultationController::class, 'destroy'])->name('consultations.destroy');
@@ -131,6 +146,7 @@ Route::middleware(['auth', 'admin.interface'])->group(function () {
         Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
         Route::patch('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
         Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+        Route::get('/doctors/{doctorSlug}/reviews', [DoctorReviewController::class, 'index'])->name('doctors.reviews.index');
         Route::get('/customer-service/messages', [CustomerServiceController::class, 'index'])->name('customer-service.index');
         Route::post('/customer-service/messages', [CustomerServiceController::class, 'store'])->name('customer-service.store');
         Route::delete('/customer-service/messages/{message}', [CustomerServiceController::class, 'destroy'])->name('customer-service.destroy');

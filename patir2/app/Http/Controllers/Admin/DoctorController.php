@@ -55,7 +55,8 @@ class DoctorController extends Controller
             'doctor_specialty' => $data['doctor_specialty'],
             'doctor_photo_path' => $this->savePhoto($request->file('photo')),
         ]);
-        $doctor->role = 'doctor';
+        // The users.role enum in the existing database stores doctors as "dokter".
+        $doctor->role = 'dokter';
         $doctor->doctor_is_active = true;
         $doctor->save();
 

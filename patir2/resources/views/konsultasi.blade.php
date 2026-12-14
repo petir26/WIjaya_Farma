@@ -39,11 +39,13 @@
             <div class="doctor-list">
                 @foreach ($doctors as $doctor)
                     <article class="doctor-card">
+                        @php($doctorReviewStats = $doctorReviews[$doctor['name']] ?? null)
+                        @php($doctorRating = $doctorReviewStats ? number_format((float) $doctorReviewStats->average_rating, 1) : '—')
                         <img class="doctor-photo {{ $doctor['image_class'] }}" src="{{ asset('images/konsultasi/'.$doctor['image']) }}" alt="Foto {{ $doctor['name'] }}">
-                        <div class="doctor-rating" aria-label="Rating {{ $doctor['rating'] }} dari 5">
+                        <a class="doctor-rating" href="{{ route('client.doctors.reviews.index', ['doctorSlug' => $doctor['slug']]) }}" aria-label="Lihat {{ (int) ($doctorReviewStats->review_count ?? 0) }} ulasan untuk {{ $doctor['name'] }}">
                             <img src="{{ asset('images/konsultasi/star.png') }}" alt="">
-                            <span>{{ $doctor['rating'] }}</span>
-                        </div>
+                            <span>{{ $doctorRating }} · {{ (int) ($doctorReviewStats->review_count ?? 0) }}</span>
+                        </a>
                         <h3>{{ $doctor['name'] }}</h3>
                         <p class="doctor-specialty">Dokter Umum</p>
                         <div class="doctor-experience">

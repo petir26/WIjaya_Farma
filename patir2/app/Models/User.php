@@ -53,6 +53,11 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
+    public function doctorReviews()
+    {
+        return $this->hasMany(DoctorReview::class, 'doctor_id');
+    }
+
     public function customerServiceMessages()
     {
         return $this->hasMany(CustomerServiceMessage::class);

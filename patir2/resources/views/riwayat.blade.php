@@ -83,7 +83,8 @@
                         @php($doctorImage = ['Dr. Jon D Ojan' => 'dr-jon.png', 'Ir. Dr. Syarif' => 'dr-syarif.png', 'Dr. Fatir D H' => 'dr-fatir.png'][$consultation->doctor_name] ?? 'dr-syarif.png')
                         @php($chatUrl = $isCS ? route('customer-service.chat', ['consultation' => $consultation->id]) : route('konsultasi.chat', $doctorSlug).'?consultation='.$consultation->id)
                         @php($avatarSrc = $isCS ? asset('images/support.png') : asset('images/konsultasi/'.$doctorImage))
-                        <a class="consultation-history-card" href="{{ $chatUrl }}" aria-label="Buka konsultasi dengan {{ $consultation->doctor_name }}">
+                        <article class="consultation-history-card">
+                            <a class="consultation-history-open" href="{{ $chatUrl }}">Buka percakapan</a>
                             <img class="consultation-history-avatar" src="{{ $avatarSrc }}" alt="" @if($isCS) style="object-fit: contain; padding: 3px; background: rgba(30, 45, 99, 0.1);" @endif>
                             <h2>{{ $consultation->doctor_name }}</h2>
                             <p class="consultation-history-specialty">{{ $isCS ? 'Admin Support' : 'Dokter Umum' }}</p>
@@ -92,8 +93,13 @@
                                 <span>{{ ucfirst(str_replace('_', ' ', $consultation->status)) }}</span>
                             </div>
                             <p class="consultation-history-message">{{ $consultation->messages->first()?->message ?? $consultation->complaint }}</p>
-                            <time class="consultation-history-time" datetime="{{ $consultation->updated_at->toIso8601String() }}">{{ $consultation->updated_at->format('H.i') }} WITA</time>
-                        </a>
+                            <time class="consultation-history-time" datetime="{{ $consultation->updated_at->toIso8601String() }}">{{ $consultation->updated_at->format('d M Y') }}</time>
+                            @if (! $isCS && $consultation->status === 'dibalas' && $consultation->has_doctor_reply)
+                                <a class="consultation-review-link" href="{{ route('client.consultations.reviews.create', $consultation) }}">
+                                    {{ $consultation->doctorReview ? 'Lihat ulasan' : 'Beri ulasan' }}
+                                </a>
+                            @endif
+                        </article>
                     @empty
                         <p class="history-empty">Belum ada riwayat konsultasi.</p>
                     @endforelse
