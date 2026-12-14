@@ -16,6 +16,7 @@ use App\Http\Controllers\Doctor\ProfileController as DoctorProfileController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\CustomerServiceController as AdminCustomerServiceController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Http\Request;
 
@@ -45,7 +46,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/dokter/{doctor}/edit', [AdminDoctorController::class, 'edit'])->name('doctors.edit');
     Route::patch('/dokter/{doctor}', [AdminDoctorController::class, 'update'])->name('doctors.update');
     Route::delete('/dokter/{doctor}', [AdminDoctorController::class, 'destroy'])->name('doctors.destroy');
-    Route::view('/chat', 'admin.placeholder', ['pageTitle' => 'Kelola Chat'])->name('chat');
+    Route::get('/chat', [AdminCustomerServiceController::class, 'index'])->name('chat');
+    Route::get('/chat/{user}', [AdminCustomerServiceController::class, 'show'])->name('chat.show');
+    Route::post('/chat/{user}/balas', [AdminCustomerServiceController::class, 'reply'])->name('chat.reply');
     Route::view('/profil', 'admin.placeholder', ['pageTitle' => 'Profil'])->name('profile');
     Route::get('/obat/tambah', [AdminProductController::class, 'create'])->name('products.create');
     Route::post('/obat', [AdminProductController::class, 'store'])->name('products.store');
