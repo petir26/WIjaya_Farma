@@ -2,6 +2,8 @@
 @import './auth.css';
 @import './beranda.css';
 @import './home.css';
+@import './refinement.css';
+@import './universal.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

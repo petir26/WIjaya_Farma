@@ -27,7 +27,7 @@
 
         <main class="doctor-chat-stream" id="chat-stream" aria-label="Percakapan dengan {{ $consultation->user?->name ?? 'klien' }}" aria-live="polite">
             @foreach ($consultation->messages as $message)
-                <div class="{{ $message->sender_type === 'doctor' ? 'chat-incoming-message doctor-reply-message' : 'chat-outgoing-message client-question-message' }}">
+                <div class="{{ $message->sender_type === 'doctor' ? 'chat-outgoing-message doctor-reply-message' : 'chat-incoming-message client-question-message' }}">
                     @if ($message->message)<span>{{ $message->message }}</span>@endif
                     @if ($message->attachment_path)
                         <img src="{{ route('doctor.consultations.attachment', $message) }}" alt="Lampiran dari klien" loading="lazy">
@@ -77,7 +77,7 @@
                 const result = await response.json();
                 if (!response.ok) throw new Error(result.message || 'Balasan gagal dikirim.');
                 const bubble = document.createElement('div');
-                bubble.className = 'chat-incoming-message doctor-reply-message';
+                bubble.className = 'chat-outgoing-message doctor-reply-message';
                 if (result.item.message) {
                     const text = document.createElement('span');
                     text.textContent = result.item.message;
