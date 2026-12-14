@@ -15,6 +15,7 @@ use App\Http\Controllers\Doctor\ConsultationController as DoctorConsultationCont
 use App\Http\Controllers\Doctor\ProfileController as DoctorProfileController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Http\Request;
 
@@ -35,7 +36,9 @@ Route::get('/informasi-obat/{obat}', [StoreController::class, 'showMedicine'])->
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/toko', [AdminProductController::class, 'index'])->name('toko');
-    Route::view('/pesanan', 'admin.placeholder', ['pageTitle' => 'Kelola Pesanan'])->name('orders');
+    Route::get('/pesanan', [AdminOrderController::class, 'index'])->name('orders');
+    Route::get('/pesanan/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::patch('/pesanan/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     Route::get('/dokter', [AdminDoctorController::class, 'index'])->name('doctors.index');
     Route::get('/dokter/tambah', [AdminDoctorController::class, 'create'])->name('doctors.create');
     Route::post('/dokter', [AdminDoctorController::class, 'store'])->name('doctors.store');
