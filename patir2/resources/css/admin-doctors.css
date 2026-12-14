@@ -1,0 +1,858 @@
+:root {
+    --admin-doctor-navy: #10183f;
+    --admin-doctor-lime: #c9f64b;
+    --admin-doctor-text: #262a2a;
+    --admin-doctor-muted: #718091;
+    --admin-doctor-border: #e0e7f0;
+}
+
+body.admin-doctors-page,
+body.admin-doctor-form-page,
+body.admin-placeholder-page {
+    display: flex;
+    min-width: 320px;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background: #f2f5f6;
+    color: var(--admin-doctor-text);
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.admin-doctors-screen,
+.admin-doctor-form-screen,
+.admin-placeholder-screen {
+    position: relative;
+    width: min(100%, 402px);
+    height: min(874px, 100dvh);
+    min-height: 0;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #fcfdfd;
+    box-shadow: none;
+    color: var(--admin-doctor-text);
+}
+
+.admin-doctors-header,
+.admin-doctor-form-header {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 118px;
+    padding: 20px 22px 0;
+    border-radius: 0 0 26px 26px;
+    background: linear-gradient(180deg, #162440 0%, var(--admin-doctor-navy) 100%);
+    color: #fff;
+    box-shadow: 0 4px 10px rgb(16 24 63 / 16%);
+}
+
+.admin-doctors-header .status-bar,
+.admin-doctor-form-header .status-bar {
+    display: flex;
+    height: 22px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-doctors-header .status-icons,
+.admin-doctor-form-header .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.admin-doctors-header .status-icons svg,
+.admin-doctor-form-header .status-icons svg {
+    width: 15px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+.admin-doctors-header h1,
+.admin-doctor-form-header h1 {
+    margin: 17px 0 0;
+    color: #fff;
+    font: 700 19px/1.25 'Plus Jakarta Sans', Arial, sans-serif;
+    text-align: center;
+}
+
+.admin-doctors-content {
+    position: absolute;
+    inset: 118px 0 0;
+    z-index: 1;
+    overflow-y: auto;
+    padding: 19px 18px 106px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-doctors-content::-webkit-scrollbar,
+.admin-doctor-form-content::-webkit-scrollbar {
+    display: none;
+}
+
+.admin-doctors-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.admin-doctor-search {
+    display: flex;
+    min-width: 0;
+    height: 38px;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    border: 1px solid var(--admin-doctor-border);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.admin-doctor-search svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    fill: none;
+    stroke: #718091;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.admin-doctor-search input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--admin-doctor-text);
+    font: 500 11px/1.3 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.admin-doctor-search:focus-within {
+    border-color: #6479a3;
+    box-shadow: 0 0 0 3px rgb(35 74 120 / 10%);
+}
+
+.admin-doctor-search input::placeholder {
+    color: #718091;
+    opacity: 1;
+}
+
+.admin-doctor-add {
+    display: inline-flex;
+    min-width: 118px;
+    height: 38px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--admin-doctor-lime);
+    color: var(--admin-doctor-navy);
+    font: 700 10px/1.1 'Plus Jakarta Sans', Arial, sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+.admin-doctor-add svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.admin-doctor-add:hover,
+.admin-doctor-add:focus-visible {
+    background: #b9ed35;
+}
+
+.admin-doctors-count {
+    margin: 0 2px 9px;
+    color: var(--admin-doctor-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-doctor-status {
+    margin: 0 0 11px;
+    padding: 9px 11px;
+    border: 1px solid #cfe7a0;
+    border-radius: 10px;
+    background: #f4fbe9;
+    color: #365b15;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.admin-doctor-list {
+    display: grid;
+    gap: 9px;
+}
+
+.admin-doctor-row {
+    display: flex;
+    min-width: 0;
+    min-height: 70px;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
+    border: 1px solid var(--admin-doctor-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgb(10 20 46 / 8%);
+}
+
+.admin-doctor-photo {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 11px;
+    background: #edf0f5;
+    color: var(--admin-doctor-navy);
+    font-size: 18px;
+    font-weight: 700;
+    object-fit: cover;
+}
+
+.admin-doctor-photo--empty {
+    border-radius: 50%;
+}
+
+.admin-doctor-copy {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.admin-doctor-copy h2 {
+    overflow: hidden;
+    margin: 0 0 3px;
+    color: var(--admin-doctor-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-doctor-copy p {
+    overflow: hidden;
+    margin: 0;
+    color: var(--admin-doctor-muted);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-doctor-actions {
+    display: grid;
+    width: 58px;
+    flex: 0 0 58px;
+    gap: 4px;
+}
+
+.admin-doctor-actions a,
+.admin-doctor-actions button {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 25px;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 2px 4px;
+    border: 1px solid #dce4ed;
+    border-radius: 7px;
+    background: #f7f9fc;
+    color: #234a78;
+    cursor: pointer;
+    font: 700 9px/1 'Plus Jakarta Sans', Arial, sans-serif;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+
+.admin-doctor-actions svg {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.admin-doctor-actions .admin-doctor-delete {
+    border-color: #f0d4d7;
+    background: #fff6f6;
+    color: #ae2737;
+}
+
+.admin-doctor-actions a:focus-visible,
+.admin-doctor-actions button:focus-visible,
+.admin-doctor-add:focus-visible,
+.admin-doctor-form-actions a:focus-visible,
+.admin-doctor-form-actions button:focus-visible {
+    outline: 2px solid #234a78;
+    outline-offset: 2px;
+}
+
+.admin-doctors-empty,
+.admin-placeholder-content p {
+    margin: 18px 0;
+    padding: 22px 15px;
+    border: 1px dashed #cbd5df;
+    border-radius: 14px;
+    color: var(--admin-doctor-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+body.beranda-page .admin-bottom-nav {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    height: calc(78px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0;
+    padding: 6px 7px env(safe-area-inset-bottom, 0px);
+    border-radius: 23px 23px 0 0;
+    background: var(--admin-doctor-navy);
+    box-shadow: 0 -5px 16px rgb(16 24 63 / 12%);
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab,
+body.beranda-page .admin-bottom-nav .nav-tab.active {
+    position: relative;
+    top: 0;
+    display: flex;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab.active {
+    color: var(--admin-doctor-navy);
+    background: var(--admin-doctor-lime);
+    font-weight: 700;
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab.active::before,
+body.beranda-page .admin-bottom-nav .nav-tab.active::after {
+    display: none;
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab:hover {
+    background: rgb(255 255 255 / 10%);
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab.active:hover {
+    background: #b9ed35;
+}
+
+.admin-doctor-form-header h1 {
+    margin-top: 12px;
+}
+
+.admin-doctor-back {
+    position: absolute;
+    bottom: 13px;
+    left: 18px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font: 400 32px/1 Arial, sans-serif;
+    text-decoration: none;
+}
+
+.admin-doctor-form-content {
+    position: absolute;
+    inset: 118px 0 0;
+    overflow-y: auto;
+    padding: 16px 16px 28px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-doctor-form-card {
+    display: grid;
+    width: min(100%, 332px);
+    gap: 11px;
+    margin: 0 auto;
+    padding: 19px 17px;
+    border: 1px solid var(--admin-doctor-border);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgb(10 20 46 / 8%);
+}
+
+.admin-doctor-photo-picker {
+    display: block;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 3px;
+    cursor: pointer;
+}
+
+.admin-doctor-photo-preview {
+    display: flex;
+    width: 88px;
+    height: 88px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    overflow: hidden;
+    border-radius: 19px;
+    background: #f0f1f5;
+    color: #657083;
+    font-size: 9px;
+}
+
+.admin-doctor-photo-preview svg {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: #737d8c;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.admin-doctor-photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-doctor-form-fields {
+    display: grid;
+    gap: 6px;
+}
+
+.admin-doctor-form-fields label {
+    margin-top: 3px;
+    color: var(--admin-doctor-text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-doctor-form-fields input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid var(--admin-doctor-border);
+    border-radius: 9px;
+    outline: 0;
+    background: #fafbfc;
+    color: var(--admin-doctor-text);
+    font: 400 12px/1.35 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.admin-doctor-form-fields input:focus {
+    border-color: #6479a3;
+    box-shadow: 0 0 0 3px rgb(35 74 120 / 10%);
+}
+
+.admin-doctor-form-fields h2 {
+    margin: 8px 0 0;
+    padding-top: 11px;
+    border-top: 1px solid #edf0f4;
+    color: var(--admin-doctor-navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-doctor-form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 3px;
+}
+
+.admin-doctor-form-actions a,
+.admin-doctor-form-actions button {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid #d8e0e9;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--admin-doctor-navy);
+    cursor: pointer;
+    font: 700 11px/1 'Plus Jakarta Sans', Arial, sans-serif;
+    text-decoration: none;
+}
+
+.admin-doctor-form-actions button {
+    border-color: var(--admin-doctor-lime);
+    background: var(--admin-doctor-lime);
+}
+
+.admin-doctor-errors {
+    display: grid;
+    gap: 4px;
+    padding: 9px 10px;
+    border: 1px solid #eab8bd;
+    border-radius: 9px;
+    background: #fff5f6;
+    color: #982735;
+    font-size: 10px;
+}
+
+.admin-doctor-errors p {
+    margin: 0;
+}
+
+.admin-doctor-dialog {
+    width: min(316px, calc(100% - 44px));
+    padding: 20px;
+    border: 1px solid var(--admin-doctor-border);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgb(10 20 46 / 21%);
+    color: var(--admin-doctor-text);
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.admin-doctor-dialog::backdrop {
+    background: rgb(16 24 63 / 48%);
+}
+
+.admin-doctor-dialog form {
+    display: grid;
+    gap: 8px;
+}
+
+.admin-doctor-dialog h2 {
+    margin: 0;
+    color: var(--admin-doctor-navy);
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.admin-doctor-dialog p {
+    margin: 0;
+    color: var(--admin-doctor-muted);
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.admin-doctor-dialog .admin-doctor-dialog-name {
+    color: var(--admin-doctor-text);
+    font-weight: 700;
+}
+
+.admin-doctor-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.admin-doctor-dialog-actions button {
+    min-height: 38px;
+    border: 1px solid var(--admin-doctor-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--admin-doctor-navy);
+    cursor: pointer;
+    font: 700 11px 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.admin-doctor-dialog-actions .is-danger {
+    border-color: #ae2737;
+    background: #ae2737;
+    color: #fff;
+}
+
+.admin-placeholder-content {
+    position: absolute;
+    inset: 118px 0 78px;
+    overflow-y: auto;
+    padding: 18px;
+}
+
+@media (max-width: 360px) {
+    .admin-doctors-content {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .admin-doctor-add {
+        min-width: 108px;
+        font-size: 9px;
+    }
+
+    .admin-doctor-row {
+        gap: 7px;
+        padding: 7px;
+    }
+
+    .admin-doctor-photo {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+}
+
+@media (min-width: 760px) {
+    body.admin-doctors-page,
+    body.admin-doctor-form-page,
+    body.admin-placeholder-page {
+        min-height: 100dvh;
+        padding: 24px;
+        background: #edf2ef;
+    }
+
+    .admin-doctors-screen,
+    .admin-placeholder-screen {
+        width: min(100%, 1100px);
+        height: min(920px, calc(100dvh - 48px));
+        border: 1px solid #e4ebe7;
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgb(16 43 61 / 12%);
+    }
+
+    .admin-doctors-header,
+    .admin-doctor-form-header {
+        height: 132px;
+        padding-right: 36px;
+        padding-left: 36px;
+        border-radius: 21px 21px 0 0;
+    }
+
+    .admin-doctors-header h1,
+    .admin-doctor-form-header h1 {
+        margin-top: 22px;
+        font-size: 22px;
+    }
+
+    .admin-doctors-content {
+        inset-block-start: 132px;
+        padding: 22px 36px 108px;
+    }
+
+    .admin-doctors-toolbar {
+        max-width: 620px;
+        margin: 0 auto 18px;
+    }
+
+    .admin-doctor-search,
+    .admin-doctor-add {
+        height: 44px;
+    }
+
+    .admin-doctor-search input {
+        height: 40px;
+        font-size: 13px;
+    }
+
+    .admin-doctor-add {
+        min-width: 148px;
+        font-size: 12px;
+    }
+
+    .admin-doctors-count,
+    .admin-doctor-status {
+        max-width: 960px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .admin-doctor-list {
+        max-width: 960px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 14px;
+        margin: 0 auto;
+    }
+
+    .admin-doctor-row {
+        min-height: 82px;
+        gap: 13px;
+        padding: 11px 13px;
+    }
+
+    .admin-doctor-photo {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+
+    .admin-doctor-copy h2 {
+        font-size: 14px;
+    }
+
+    .admin-doctor-copy p {
+        font-size: 12px;
+    }
+
+    .admin-doctor-actions {
+        width: 68px;
+        flex-basis: 68px;
+    }
+
+    .admin-doctor-actions a,
+    .admin-doctor-actions button {
+        min-height: 28px;
+        font-size: 10px;
+    }
+
+    .admin-doctor-actions svg {
+        width: 13px;
+        height: 13px;
+        flex-basis: 13px;
+    }
+
+    body.beranda-page .admin-bottom-nav {
+        height: 82px;
+        padding-right: clamp(30px, 9vw, 110px);
+        padding-left: clamp(30px, 9vw, 110px);
+        border-radius: 0 0 21px 21px;
+    }
+
+    body.beranda-page .admin-bottom-nav .nav-tab,
+    body.beranda-page .admin-bottom-nav .nav-tab.active {
+        font-size: 11px;
+    }
+
+    body.beranda-page .admin-bottom-nav .nav-tab svg {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+    }
+
+    .admin-doctor-form-screen {
+        width: min(100%, 760px);
+        height: min(920px, calc(100dvh - 48px));
+        border: 1px solid #e4ebe7;
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgb(16 43 61 / 12%);
+    }
+
+    .admin-doctor-form-header {
+        border-radius: 21px 21px 0 0;
+    }
+
+    .admin-doctor-form-content {
+        inset-block-start: 132px;
+        padding: 28px 24px;
+    }
+
+    .admin-doctor-form-card {
+        width: min(100%, 560px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 12px 16px;
+        padding: 24px;
+    }
+
+    .admin-doctor-photo-picker {
+        grid-column: 1 / -1;
+    }
+
+    .admin-doctor-form-fields {
+        display: contents;
+    }
+
+    .admin-doctor-form-fields h2 {
+        grid-column: 1 / -1;
+    }
+
+    .admin-doctor-form-fields label {
+        align-self: center;
+    }
+
+    .admin-doctor-form-fields input {
+        min-height: 42px;
+    }
+
+    .admin-doctor-form-actions {
+        grid-column: 1 / -1;
+        justify-self: end;
+        width: min(100%, 240px);
+        margin-top: 8px;
+    }
+
+    .admin-placeholder-content {
+        inset-block-start: 132px;
+        inset-block-end: 82px;
+        display: grid;
+        place-items: center;
+        padding: 36px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .admin-doctor-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -14,6 +14,7 @@ use App\Http\Controllers\Client\ReviewController;
 use App\Http\Controllers\Doctor\ConsultationController as DoctorConsultationController;
 use App\Http\Controllers\Doctor\ProfileController as DoctorProfileController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Http\Request;
 
@@ -34,6 +35,15 @@ Route::get('/informasi-obat/{obat}', [StoreController::class, 'showMedicine'])->
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/toko', [AdminProductController::class, 'index'])->name('toko');
+    Route::view('/pesanan', 'admin.placeholder', ['pageTitle' => 'Kelola Pesanan'])->name('orders');
+    Route::get('/dokter', [AdminDoctorController::class, 'index'])->name('doctors.index');
+    Route::get('/dokter/tambah', [AdminDoctorController::class, 'create'])->name('doctors.create');
+    Route::post('/dokter', [AdminDoctorController::class, 'store'])->name('doctors.store');
+    Route::get('/dokter/{doctor}/edit', [AdminDoctorController::class, 'edit'])->name('doctors.edit');
+    Route::patch('/dokter/{doctor}', [AdminDoctorController::class, 'update'])->name('doctors.update');
+    Route::delete('/dokter/{doctor}', [AdminDoctorController::class, 'destroy'])->name('doctors.destroy');
+    Route::view('/chat', 'admin.placeholder', ['pageTitle' => 'Kelola Chat'])->name('chat');
+    Route::view('/profil', 'admin.placeholder', ['pageTitle' => 'Profil'])->name('profile');
     Route::get('/obat/tambah', [AdminProductController::class, 'create'])->name('products.create');
     Route::post('/obat', [AdminProductController::class, 'store'])->name('products.store');
     Route::get('/obat/{product}/edit', [AdminProductController::class, 'edit'])->name('products.edit');

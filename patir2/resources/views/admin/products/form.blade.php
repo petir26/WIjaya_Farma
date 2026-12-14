@@ -75,10 +75,7 @@
             </form>
         </main>
 
-        <nav class="beranda-bottom-nav admin-bottom-nav" aria-label="Navigasi admin">
-            <a class="nav-tab active" href="{{ route('admin.toko') }}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 5h4l3.5 18.5a4 4 0 0 0 4 3.2h17a4 4 0 0 0 3.9-3l3.1-12.3H9" /><circle cx="15" cy="33" r="2.8" /><circle cx="31" cy="33" r="2.8" /></svg><span>Toko</span></a>
-            <a class="nav-tab" href="{{ route('profil') }}"><svg class="profile-icon" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="11" r="6" /><path d="M5 32a13 13 0 0 1 26 0z" /></svg><span>Profil</span></a>
-        </nav>
+        @include('admin.partials.navigation', ['active' => 'store'])
     </div>
 </body>
 </html>
