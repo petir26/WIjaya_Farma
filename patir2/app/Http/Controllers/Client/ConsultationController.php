@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Models\Consultation;
 use App\Models\ConsultationMessage;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -21,7 +22,7 @@ class ConsultationController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'doctor_name' => ['required', Rule::in(['Dr. Jon D Ojan', 'Ir. Dr. Syarif', 'Dr. Fatir D H', 'Customer Service'])],
+            'doctor_name' => ['required', Rule::in($this->availableDoctorNames())],
             'complaint' => ['nullable', 'string', 'min:1', 'max:5000', 'required_without:attachment'],
             'attachment' => ['nullable', 'image', 'max:5120'],
         ]);
@@ -97,5 +98,18 @@ class ConsultationController extends Controller
         $consultation->delete();
 
         return response()->json(['message' => 'Konsultasi dibatalkan.']);
+    }
+
+    /** @return array<int, string> */
+    private function availableDoctorNames(): array
+    {
+        return array_values(array_unique(array_merge(
+            ['Dr. Jon D Ojan', 'Ir. Dr. Syarif', 'Dr. Fatir D H', 'Customer Service'],
+            User::query()
+                ->whereIn('role', ['doctor', 'dokter'])
+                ->where('doctor_is_active', true)
+                ->pluck('name')
+                ->all(),
+        )));
     }
 }

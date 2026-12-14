@@ -13,6 +13,7 @@ use App\Http\Controllers\Client\PrescriptionController;
 use App\Http\Controllers\Client\ReviewController;
 use App\Http\Controllers\Client\DoctorReviewController;
 use App\Models\DoctorReview;
+use App\Models\User;
 use App\Http\Controllers\Doctor\ConsultationController as DoctorConsultationController;
 use App\Http\Controllers\Doctor\ProfileController as DoctorProfileController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
@@ -20,8 +21,10 @@ use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\CustomerServiceController as AdminCustomerServiceController;
 use App\Http\Controllers\Admin\PrescriptionController as AdminPrescriptionController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 Route::redirect('/', '/login');
 
@@ -54,7 +57,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/chat', [AdminCustomerServiceController::class, 'index'])->name('chat');
     Route::get('/chat/{user}', [AdminCustomerServiceController::class, 'show'])->name('chat.show');
     Route::post('/chat/{user}/balas', [AdminCustomerServiceController::class, 'reply'])->name('chat.reply');
-    Route::view('/profil', 'admin.placeholder', ['pageTitle' => 'Profil'])->name('profile');
+    Route::get('/profil', [AdminProfileController::class, 'edit'])->name('profile');
+    Route::patch('/profil', [AdminProfileController::class, 'update'])->name('profile.update');
     Route::get('/obat/tambah', [AdminProductController::class, 'create'])->name('products.create');
     Route::post('/obat', [AdminProductController::class, 'store'])->name('products.store');
     Route::get('/obat/{product}/edit', [AdminProductController::class, 'edit'])->name('products.edit');
@@ -94,7 +98,42 @@ Route::get('/konsultasi', function (Request $request) {
         ->get()
         ->keyBy('doctor_name');
 
-    return view('konsultasi', compact('doctorReviews'));
+    $legacyImages = [
+        'Dr. Jon D Ojan' => ['image' => 'dr-jon.png', 'slug' => 'jon-d-ojan'],
+        'Ir. Dr. Syarif' => ['image' => 'dr-syarif.png', 'slug' => 'syarif'],
+        'Dr. Fatir D H' => ['image' => 'dr-fatir.png', 'slug' => 'fatir-d-h'],
+    ];
+    $doctors = collect($legacyImages)->map(function (array $legacyDoctor, string $name): array {
+        return [
+            'name' => $name,
+            'experience' => 'Dokter Umum',
+            'image_url' => asset('images/konsultasi/'.$legacyDoctor['image']),
+            'slug' => $legacyDoctor['slug'],
+            'specialty' => 'Dokter Umum',
+        ];
+    });
+
+    $doctorUsers = User::query()
+        ->whereIn('role', ['doctor', 'dokter'])
+        ->where('doctor_is_active', true)
+        ->orderBy('name')
+        ->get();
+
+    foreach ($doctorUsers as $doctorUser) {
+        $doctors->put($doctorUser->name, [
+            'name' => $doctorUser->name,
+            'experience' => 'Dokter Wijaya Farma',
+            'image_url' => $doctorUser->doctor_photo_path
+                ? asset($doctorUser->doctor_photo_path)
+                : (isset($legacyImages[$doctorUser->name]) ? asset('images/konsultasi/'.$legacyImages[$doctorUser->name]['image']) : null),
+            'slug' => Str::slug($doctorUser->name),
+            'specialty' => $doctorUser->doctor_specialty ?: 'Dokter Umum',
+        ]);
+    }
+
+    $doctors = $doctors->values();
+
+    return view('konsultasi', compact('doctorReviews', 'doctors'));
 })->name('konsultasi');
     Route::get('/riwayat', [HistoryController::class, 'index'])->name('riwayat');
     Route::get('/riwayat/{order}', [HistoryController::class, 'showOrder'])->whereNumber('order')->name('riwayat.detail');
@@ -107,9 +146,22 @@ Route::get('/konsultasi', function (Request $request) {
             'fatir-d-h' => ['name' => 'Dr. Fatir D H', 'image' => 'dr-fatir.png'],
         ];
 
-        abort_unless(isset($doctors[$dokter]), 404);
+        if (isset($doctors[$dokter])) {
+            return view('konsultasi.chat', ['doctor' => $doctors[$dokter]]);
+        }
 
-        return view('konsultasi.chat', ['doctor' => $doctors[$dokter]]);
+        $doctorUser = User::query()
+            ->whereIn('role', ['doctor', 'dokter'])
+            ->where('doctor_is_active', true)
+            ->get()
+            ->first(fn (User $user) => Str::slug($user->name) === $dokter);
+        abort_unless($doctorUser, 404);
+
+        return view('konsultasi.chat', ['doctor' => [
+            'name' => $doctorUser->name,
+            'image_url' => $doctorUser->doctor_photo_path ? asset($doctorUser->doctor_photo_path) : null,
+            'specialty' => $doctorUser->doctor_specialty ?: 'Dokter Umum',
+        ]]);
     })->name('konsultasi.chat');
     Route::view('/checkout', 'checkout')->name('checkout');
     Route::view('/checkout/konfirmasi', 'checkout.konfirmasi')->name('checkout.confirmation');

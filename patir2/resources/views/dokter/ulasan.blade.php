@@ -20,7 +20,12 @@
         ];
         $doctorPhoto = $doctor->doctor_photo_path
             ? asset($doctor->doctor_photo_path)
-            : asset('images/konsultasi/'.($doctorImages[$doctor->name] ?? 'dr-syarif.png'));
+            : (isset($doctorImages[$doctor->name]) ? asset('images/konsultasi/'.$doctorImages[$doctor->name]) : null);
+        $doctorInitials = collect(explode(' ', trim($doctor->name)))
+            ->filter()
+            ->take(2)
+            ->map(fn ($part) => mb_substr($part, 0, 1))
+            ->join('');
         $isSuccess = $mode === 'success';
     @endphp
     <div class="beranda-screen doctor-review-screen" style="--consultation-pattern: url('{{ asset('images/konsultasi/background.png') }}')">
@@ -45,7 +50,7 @@
         <main class="doctor-review-content">
             @if ($mode === 'list')
                 <section class="doctor-review-summary" aria-label="Ringkasan ulasan dokter">
-                    <img src="{{ $doctorPhoto }}" alt="Foto {{ $doctor->name }}">
+                    @if ($doctorPhoto)<img src="{{ $doctorPhoto }}" alt="Foto {{ $doctor->name }}">@else<div class="doctor-review-avatar-placeholder" aria-hidden="true">{{ $doctorInitials }}</div>@endif
                     <div>
                         <h2>{{ $doctor->name }}</h2>
                         <p>{{ $doctor->doctor_specialty ?: 'Dokter Umum' }}</p>
@@ -86,7 +91,7 @@
             @else
                 <section class="doctor-review-form-wrap">
                     <div class="doctor-review-summary">
-                        <img src="{{ $doctorPhoto }}" alt="Foto {{ $doctor->name }}">
+                        @if ($doctorPhoto)<img src="{{ $doctorPhoto }}" alt="Foto {{ $doctor->name }}">@else<div class="doctor-review-avatar-placeholder" aria-hidden="true">{{ $doctorInitials }}</div>@endif
                         <div>
                             <h2>{{ $consultation->doctor_name }}</h2>
                             <p>{{ $doctor->doctor_specialty ?: 'Dokter Umum' }}</p>

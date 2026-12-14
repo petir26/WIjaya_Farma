@@ -70,6 +70,7 @@ body.doctor-review-page {
 }
 
 .doctor-review-summary > img { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 13px; object-fit: cover; object-position: center 18%; }
+.doctor-review-avatar-placeholder { display: grid; width: 64px; height: 64px; flex: 0 0 64px; place-items: center; border-radius: 13px; background: linear-gradient(145deg, #e6edf4, #d8e2ee); color: #536179; font: 700 20px 'Plus Jakarta Sans', sans-serif; }
 .doctor-review-summary h2 { margin: 0; color: #162440; font: 700 16px/1.35 'Plus Jakarta Sans', sans-serif; }
 .doctor-review-summary p { margin: 3px 0 5px; color: #536179; font: 400 12px/1.4 'Plus Jakarta Sans', sans-serif; }
 .doctor-review-summary span { color: #865a0b; font-size: 14px; }
@@ -163,6 +164,27 @@ body.doctor-review-page {
 .consultation-history-card h2 { max-width: calc(100% - 130px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doctor-rating { width: auto; min-width: 66px; padding: 0 7px; text-decoration: none; }
 .doctor-rating:focus-visible { outline: 2px solid #865a0b; outline-offset: 3px; }
+.doctor-photo-placeholder { position: absolute; top: 19px; left: 17px; display: grid; width: 80px; height: 96px; place-items: center; border-radius: 20px; background: linear-gradient(145deg, #e6edf4, #d8e2ee); color: #536179; font: 700 21px 'Plus Jakarta Sans', sans-serif; }
+.chat-doctor-avatar-placeholder { display: grid; place-items: center; background: #e0e7f0; color: #536179; font: 700 13px 'Plus Jakarta Sans', sans-serif; }
+
+.consultation-page .doctor-card { height: 184px; flex-basis: 184px; }
+.consultation-page .doctor-card h3 {
+    top: 40px;
+    right: 17px;
+    left: 124px;
+    max-width: none;
+    overflow: hidden;
+    font-size: 17px;
+    line-height: 22px;
+    text-overflow: ellipsis;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.consultation-page .doctor-specialty { top: 87px; left: 124px; }
+.consultation-page .doctor-experience { top: 111px; left: 124px; }
+.consultation-page .doctor-chat { top: 140px; left: 124px; height: 35px; }
 
 @media (min-width: 760px) {
     .doctor-review-page .doctor-review-screen { width: min(100%, 980px); }
@@ -171,4 +193,13 @@ body.doctor-review-page {
     .doctor-review-page .doctor-review-comment-field textarea { min-height: 180px; }
     .doctor-review-page .doctor-review-primary { min-height: 52px; }
     .doctor-review-page .doctor-review-header { border-radius: 0 0 18px 18px; }
+}
+
+@media (max-width: 360px) {
+    .consultation-page .doctor-card h3 { right: 13px; left: 108px; font-size: 15px; }
+    .consultation-page .doctor-specialty,
+    .consultation-page .doctor-experience,
+    .consultation-page .doctor-chat { left: 108px; }
+    .consultation-page .doctor-photo-placeholder { left: 12px; width: 78px; }
+    .consultation-page .doctor-chat { width: calc(100% - 123px); }
 }

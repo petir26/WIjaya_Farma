@@ -55,7 +55,8 @@ class DoctorReviewController extends Controller
         return view('dokter.ulasan', [
             'mode' => $review ? 'success' : 'form',
             'consultation' => $consultation,
-            'doctor' => $this->doctorForName($consultation->doctor_name),
+            'doctor' => $this->doctorForName($consultation->doctor_name)
+                ?? new User(['name' => $consultation->doctor_name, 'doctor_specialty' => 'Dokter Umum']),
             'review' => $review,
         ]);
     }

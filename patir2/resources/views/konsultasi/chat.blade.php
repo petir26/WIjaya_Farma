@@ -28,10 +28,16 @@
                 <a class="chat-back" href="{{ route('konsultasi') }}" aria-label="Kembali ke daftar dokter">
                     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 5 8 16l11 11M9 16h20" /></svg>
                 </a>
-                <img class="chat-doctor-avatar" src="{{ asset('images/konsultasi/'.$doctor['image']) }}" alt="">
+                @if (!empty($doctor['image_url']))
+                    <img class="chat-doctor-avatar" src="{{ $doctor['image_url'] }}" alt="">
+                @elseif (!empty($doctor['image']))
+                    <img class="chat-doctor-avatar" src="{{ asset('images/konsultasi/'.$doctor['image']) }}" alt="">
+                @else
+                    <span class="chat-doctor-avatar chat-doctor-avatar-placeholder" aria-hidden="true">{{ collect(explode(' ', $doctor['name']))->filter()->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->join('') }}</span>
+                @endif
                 <div class="chat-doctor-copy">
                     <h1>{{ $doctor['name'] }}</h1>
-                    <p>Dokter Umum - Online</p>
+                    <p>{{ $doctor['specialty'] ?? 'Dokter Umum' }} - Online</p>
                 </div>
             </div>
         </header>

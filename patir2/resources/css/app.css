@@ -6,6 +6,7 @@
 @import './universal.css' screen and (min-width: 760px);
 @import './admin-doctors.css';
 @import './doctor-reviews.css';
+@import './admin-profile.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
