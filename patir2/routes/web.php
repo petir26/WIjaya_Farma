@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\CustomerServiceController as AdminCustomerServiceController;
+use App\Http\Controllers\Admin\PrescriptionController as AdminPrescriptionController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Http\Request;
 
@@ -39,6 +40,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/toko', [AdminProductController::class, 'index'])->name('toko');
     Route::get('/pesanan', [AdminOrderController::class, 'index'])->name('orders');
     Route::get('/pesanan/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::get('/pesanan/{order}/resep/{prescription}', [AdminPrescriptionController::class, 'show'])->name('orders.prescriptions.show');
+    Route::patch('/pesanan/{order}/resep/{prescription}', [AdminPrescriptionController::class, 'updateStatus'])->name('orders.prescriptions.status');
     Route::patch('/pesanan/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     Route::get('/dokter', [AdminDoctorController::class, 'index'])->name('doctors.index');
     Route::get('/dokter/tambah', [AdminDoctorController::class, 'create'])->name('doctors.create');

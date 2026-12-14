@@ -54,7 +54,12 @@ class OrderController extends Controller
         $order = DB::transaction(function () use ($client, $data, $address) {
             $cartItems = $client->cartItems()->with('product')->lockForUpdate()->get();
             abort_if($cartItems->isEmpty(), 422, 'Keranjang masih kosong.');
-            $prescriptions = $client->prescriptions()->whereNull('order_id')->whereIn('id', $data['prescription_ids'] ?? [])->get();
+            $cartProductIds = $cartItems->pluck('product_id');
+            $prescriptions = $client->prescriptions()
+                ->whereNull('order_id')
+                ->whereIn('product_id', $cartProductIds)
+                ->whereIn('id', $data['prescription_ids'] ?? [])
+                ->get();
             $prescriptionProductIds = $prescriptions->pluck('product_id')->all();
 
             $total = 0;

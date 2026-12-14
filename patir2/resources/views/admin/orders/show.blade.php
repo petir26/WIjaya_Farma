@@ -25,7 +25,25 @@
                 @foreach ($order->items as $item)<div class="admin-order-product"><div class="admin-order-product-icon" aria-hidden="true">＋</div><div class="admin-order-product-copy"><strong>{{ $item->product_name }}</strong><span>{{ $item->product_package ?: 'Produk' }} · {{ $item->quantity }} item</span></div><strong>Rp {{ number_format((float) $item->subtotal, 0, ',', '.') }}</strong></div>@endforeach
             </div><div class="admin-order-total"><span>Total Pesanan</span><strong>Rp {{ number_format((float) $order->total_amount, 0, ',', '.') }}</strong></div></section>
             @if ($order->shipment)<section class="admin-order-detail-card"><div class="admin-order-section-heading"><h2>Informasi Pengiriman</h2><span>{{ ucfirst(str_replace('_', ' ', $order->shipment->status)) }}</span></div><div class="admin-order-meta-grid"><div><span>Kurir</span><strong>{{ $order->shipment->courier ?: 'Belum ditentukan' }}</strong></div><div><span>Nomor resi</span><strong>{{ $order->shipment->tracking_number ?: 'Belum tersedia' }}</strong></div></div></section>@endif
-            @if ($order->prescriptions->isNotEmpty())<section class="admin-order-detail-card"><div class="admin-order-section-heading"><h2>Resep</h2></div>@foreach ($order->prescriptions as $prescription)<p class="admin-order-prescription">{{ $prescription->original_name }} <span>{{ ucfirst(str_replace('_', ' ', $prescription->verification_status)) }}</span></p>@endforeach</section>@endif
+            @if ($order->prescriptions->isNotEmpty())
+                <section class="admin-order-detail-card admin-prescription-card">
+                    <div class="admin-order-section-heading"><div><h2>Resep Dokter</h2><p>Periksa dokumen resep sebelum memproses pesanan obat resep.</p></div><span>{{ $order->prescriptions->count() }} file</span></div>
+                    <div class="admin-prescription-list">
+                        @foreach ($order->prescriptions as $prescription)
+                            <article class="admin-prescription-row">
+                                <div class="admin-prescription-file-icon" aria-hidden="true">{{ $prescription->mime_type === 'application/pdf' ? 'PDF' : 'IMG' }}</div>
+                                <div class="admin-prescription-copy"><strong>{{ $prescription->original_name }}</strong><span>{{ $prescription->product?->name ?? 'Resep pelanggan' }}</span></div>
+                                <span class="admin-prescription-status is-{{ $prescription->verification_status === 'terverifikasi' ? 'verified' : ($prescription->verification_status === 'ditolak' ? 'rejected' : 'pending') }}">{{ ucfirst(str_replace('_', ' ', $prescription->verification_status)) }}</span>
+                                <a class="admin-prescription-view" href="{{ route('admin.orders.prescriptions.show', [$order, $prescription]) }}" target="_blank" rel="noopener">Lihat resep</a>
+                                <div class="admin-prescription-review-actions">
+                                    <form method="post" action="{{ route('admin.orders.prescriptions.status', [$order, $prescription]) }}">@csrf @method('PATCH')<input type="hidden" name="verification_status" value="terverifikasi"><button class="is-verified" type="submit">Tandai terverifikasi</button></form>
+                                    <form method="post" action="{{ route('admin.orders.prescriptions.status', [$order, $prescription]) }}">@csrf @method('PATCH')<input type="hidden" name="verification_status" value="ditolak"><button class="is-rejected" type="submit">Perlu diperiksa</button></form>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
             <button class="admin-order-update-button" type="button" data-open-status>Ubah Status Pesanan</button>
         </main>
         @include('admin.partials.navigation', ['active' => 'orders'])

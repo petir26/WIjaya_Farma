@@ -978,6 +978,32 @@ body.admin-orders-page { --order-navy: #10183f; --order-lime: #c9f64b; --order-i
     body.beranda-page .admin-bottom-nav { height: 82px; padding-right: clamp(30px, 9vw, 110px); padding-left: clamp(30px, 9vw, 110px); border-radius: 0 0 21px 21px; }
 }
 
+.admin-prescription-card .admin-order-section-heading { align-items: flex-start; }
+.admin-prescription-card .admin-order-section-heading p { margin: 5px 0 0; color: var(--order-muted); font-size: 9px; line-height: 1.5; }
+.admin-prescription-list { display: grid; gap: 10px; margin-top: 15px; }
+.admin-prescription-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px; border: 1px solid var(--order-line); border-radius: 12px; background: #fbfcfe; }
+.admin-prescription-file-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: #edf2fa; color: var(--order-navy); font-size: 9px; font-weight: 800; }
+.admin-prescription-copy { display: grid; min-width: 0; gap: 4px; }
+.admin-prescription-copy strong { overflow: hidden; color: var(--order-ink); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.admin-prescription-copy span { color: var(--order-muted); font-size: 9px; }
+.admin-prescription-status { padding: 5px 7px; border-radius: 15px; background: #fff3d9; color: #ad760e; font-size: 8px; font-weight: 700; white-space: nowrap; }
+.admin-prescription-status.is-verified { background: #e8f7ee; color: #28834b; }
+.admin-prescription-status.is-rejected { background: #ffebee; color: #ae2737; }
+.admin-prescription-view { grid-column: 2 / -1; justify-self: start; color: #264a8f; font-size: 9px; font-weight: 700; text-decoration: none; }
+.admin-prescription-review-actions { display: flex; grid-column: 1 / -1; gap: 7px; }
+.admin-prescription-review-actions form { flex: 1; }
+.admin-prescription-review-actions button { width: 100%; min-height: 32px; padding: 5px; border: 1px solid #d9e9ce; border-radius: 8px; background: #f3f9ed; color: #347445; font: inherit; font-size: 8px; font-weight: 700; cursor: pointer; }
+.admin-prescription-review-actions button.is-rejected { border-color: #f0d8dc; background: #fff5f6; color: #a83643; }
+
+@media (min-width: 760px) {
+    .admin-prescription-row { grid-template-columns: 42px minmax(0, 1fr) auto auto; gap: 12px; padding: 13px; }
+    .admin-prescription-copy strong { font-size: 11px; }
+    .admin-prescription-view { grid-column: auto; justify-self: end; }
+    .admin-prescription-review-actions { grid-column: 1 / -1; justify-content: flex-end; }
+    .admin-prescription-review-actions form { flex: 0 0 165px; }
+    .admin-prescription-review-actions button { min-height: 36px; font-size: 9px; }
+}
+
 @media (min-width: 1120px) {
     .admin-order-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
