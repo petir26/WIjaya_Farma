@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\CustomerServiceMessage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CustomerServiceController extends Controller
 {
@@ -18,24 +20,29 @@ class CustomerServiceController extends Controller
 
     public function store(Request $request): JsonResponse
     {
-        $data = $request->validate(['message' => ['required', 'string', 'min:1', 'max:5000']]);
-        
-        $hasPriorMessages = $request->user()->customerServiceMessages()->exists();
-        
-        // Auto-reply jika ini pesan pertama
-        if (!$hasPriorMessages) {
-            $data['admin_reply'] = 'Terimakasih sudah menghubungi Customer Service! Silahkan tuliskan keluhan anda.';
-            $data['status'] = 'dibalas';
-        }
+        $data = $request->validate([
+            'message' => ['nullable', 'string', 'min:1', 'max:5000', 'required_without:attachment'],
+            'attachment' => ['nullable', 'image', 'max:5120'],
+        ]);
 
-        $message = $request->user()->customerServiceMessages()->create($data);
+        $message = $request->user()->customerServiceMessages()->create([
+            'message' => $data['message'] ?? 'Foto terlampir',
+            'status' => 'terkirim',
+            'attachment_path' => $request->file('attachment')?->store('customer-service-attachments/'.$request->user()->id, 'local'),
+        ]);
 
         return response()->json([
-            'message' => 'Pesan bantuan berhasil dikirim.', 
+            'message' => 'Pesan bantuan berhasil dikirim.',
             'item' => $message,
-            'is_first' => !$hasPriorMessages,
-            'auto_reply' => !$hasPriorMessages ? $data['admin_reply'] : null
         ], 201);
+    }
+
+    public function attachment(Request $request, CustomerServiceMessage $message): StreamedResponse
+    {
+        abort_unless($message->user_id === $request->user()->id, 404);
+        abort_unless($message->attachment_path && Storage::disk('local')->exists($message->attachment_path), 404);
+
+        return Storage::disk('local')->response($message->attachment_path);
     }
 
     public function destroy(Request $request, CustomerServiceMessage $message): JsonResponse
@@ -44,6 +51,10 @@ class CustomerServiceController extends Controller
 
         if ($message->status !== 'terkirim') {
             return response()->json(['message' => 'Pesan yang sudah ditangani tidak dapat dihapus.'], 422);
+        }
+
+        if ($message->attachment_path) {
+            Storage::disk('local')->delete($message->attachment_path);
         }
 
         $message->delete();

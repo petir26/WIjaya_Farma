@@ -11,7 +11,6 @@ body.admin-doctor-form-page,
 body.admin-placeholder-page {
     display: flex;
     min-width: 320px;
-    min-height: 100vh;
     align-items: center;
     justify-content: center;
     margin: 0;
@@ -19,6 +18,15 @@ body.admin-placeholder-page {
     color: var(--admin-doctor-text);
     font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+}
+
+body.admin-doctors-page,
+body.admin-orders-page,
+body.admin-chat-page {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .admin-doctors-screen,
@@ -371,7 +379,7 @@ body.beranda-page .admin-bottom-nav .nav-tab.active {
     background: transparent;
     box-shadow: none;
     color: #fff;
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 600;
     line-height: 1.1;
     text-align: center;
@@ -391,14 +399,33 @@ body.beranda-page .admin-bottom-nav .nav-tab svg {
 }
 
 body.beranda-page .admin-bottom-nav .nav-tab.active {
+    isolation: isolate;
+    top: -20px;
+    height: 90px;
+    padding-top: 16px;
+    border-radius: 0;
+    background: transparent;
     color: var(--admin-doctor-navy);
-    background: var(--admin-doctor-lime);
     font-weight: 700;
 }
 
-body.beranda-page .admin-bottom-nav .nav-tab.active::before,
+body.beranda-page .admin-bottom-nav .nav-tab.active::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0 -4px 0;
+    border-radius: 20px 20px 0 0;
+    background: var(--admin-doctor-lime);
+    content: '';
+}
+
 body.beranda-page .admin-bottom-nav .nav-tab.active::after {
     display: none;
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab.active > svg,
+body.beranda-page .admin-bottom-nav .nav-tab.active > span {
+    position: relative;
+    z-index: 1;
 }
 
 body.beranda-page .admin-bottom-nav .nav-tab:hover {
@@ -406,6 +433,10 @@ body.beranda-page .admin-bottom-nav .nav-tab:hover {
 }
 
 body.beranda-page .admin-bottom-nav .nav-tab.active:hover {
+    background: transparent;
+}
+
+body.beranda-page .admin-bottom-nav .nav-tab.active:hover::before {
     background: #b9ed35;
 }
 
@@ -672,6 +703,8 @@ body.beranda-page .admin-bottom-nav .nav-tab.active:hover {
         background: #edf2ef;
     }
 
+    body.admin-doctors-page { min-height: 0; }
+
     .admin-doctors-screen,
     .admin-placeholder-screen {
         width: min(100%, 1100px);
@@ -776,12 +809,12 @@ body.beranda-page .admin-bottom-nav .nav-tab.active:hover {
         height: 82px;
         padding-right: clamp(30px, 9vw, 110px);
         padding-left: clamp(30px, 9vw, 110px);
-        border-radius: 0 0 21px 21px;
+        border-radius: 21px 21px 0 0;
     }
 
     body.beranda-page .admin-bottom-nav .nav-tab,
     body.beranda-page .admin-bottom-nav .nav-tab.active {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     body.beranda-page .admin-bottom-nav .nav-tab svg {
@@ -903,7 +936,7 @@ body.admin-orders-page { --order-navy: #10183f; --order-lime: #c9f64b; --order-i
 .admin-orders-empty h3 { margin: 10px 0 5px; color: var(--order-navy); font-size: 14px; }
 .admin-orders-empty p { margin: 0; color: var(--order-muted); font-size: 11px; }
 .admin-orders-pagination { margin: 18px 0 8px; }
-.admin-order-detail-header { position: relative; }
+.admin-order-detail-header { position: absolute; }
 .admin-order-detail-header .admin-order-back { position: absolute; top: 63px; left: 16px; display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: rgb(255 255 255 / 13%); color: white; font-size: 25px; line-height: 1; text-decoration: none; }
 .admin-order-detail-header h1 { padding-left: 38px; }
 .admin-order-detail-content { inset-block-start: 116px; padding-bottom: 24px; }
@@ -934,7 +967,7 @@ body.admin-orders-page { --order-navy: #10183f; --order-lime: #c9f64b; --order-i
 .admin-order-prescription { display: flex; justify-content: space-between; gap: 10px; color: var(--order-ink); font-size: 10px; }
 .admin-order-prescription span { color: var(--order-muted); }
 .admin-order-update-button { width: 100%; min-height: 46px; margin: 2px 0 10px; border: 0; border-radius: 12px; background: var(--order-navy); color: white; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-.admin-order-dialog { width: min(440px, calc(100% - 28px)); padding: 0; overflow: hidden; border: 0; border-radius: 20px; color: var(--order-ink); box-shadow: 0 20px 70px rgb(10 20 45 / 25%); }
+.admin-order-dialog { position: fixed; top: 50%; left: 50%; width: min(440px, calc(100% - 28px)); max-height: calc(100dvh - 32px); margin: 0; padding: 0; overflow-y: auto; transform: translate(-50%, -50%); border: 0; border-radius: 20px; color: var(--order-ink); box-shadow: 0 20px 70px rgb(10 20 45 / 25%); }
 .admin-order-dialog::backdrop { background: rgb(11 19 47 / 48%); backdrop-filter: blur(2px); }
 .admin-order-dialog form { padding: 22px; }
 .admin-order-dialog-kicker { color: var(--order-muted); font-size: 10px; font-weight: 700; }
@@ -948,9 +981,9 @@ body.admin-orders-page { --order-navy: #10183f; --order-lime: #c9f64b; --order-i
 .admin-order-error { margin-top: 7px !important; color: #ae2737 !important; }
 
 @media (min-width: 760px) {
-    body.admin-orders-page { min-height: 100dvh; padding: 24px; background: #edf2ef; }
+    body.admin-orders-page { padding: 24px; background: #edf2ef; }
     .admin-orders-screen { width: min(100%, 1120px); height: min(920px, calc(100dvh - 48px)); border: 1px solid #e4ebe7; border-radius: 22px; box-shadow: 0 18px 48px rgb(16 43 61 / 12%); }
-    .admin-orders-header { height: 132px; padding-right: 36px; padding-left: 36px; border-radius: 21px 21px 0 0; }
+    .admin-orders-header { height: 132px; padding-right: 36px; padding-left: 36px; border-radius: 0 0 26px 26px; }
     .admin-orders-header h1 { margin-top: 22px; font-size: 22px; }
     .admin-orders-content, .admin-order-detail-content { inset: 132px 0 82px; padding: 28px 38px 32px; }
     .admin-orders-heading, .admin-order-search, .admin-order-filters, .admin-order-list, .admin-orders-pagination, .admin-order-detail-content > .admin-order-detail-card, .admin-order-detail-content > .admin-order-update-button, .admin-order-detail-content > .admin-order-flash { width: min(100%, 900px); margin-right: auto; margin-left: auto; }
@@ -975,7 +1008,32 @@ body.admin-orders-page { --order-navy: #10183f; --order-lime: #c9f64b; --order-i
     .admin-order-detail-top h2 { font-size: 18px; }
     .admin-order-meta-grid { grid-template-columns: repeat(3, 1fr); }
     .admin-order-update-button { min-height: 50px; font-size: 13px; }
-    body.beranda-page .admin-bottom-nav { height: 82px; padding-right: clamp(30px, 9vw, 110px); padding-left: clamp(30px, 9vw, 110px); border-radius: 0 0 21px 21px; }
+    body.beranda-page .admin-bottom-nav { height: 82px; padding-right: clamp(30px, 9vw, 110px); padding-left: clamp(30px, 9vw, 110px); border-radius: 21px 21px 0 0; }
+}
+
+@media (min-width: 760px) {
+    body.admin-doctors-page,
+    body.admin-orders-page,
+    body.admin-chat-page {
+        padding: 0;
+        background: #fcfdfd;
+    }
+
+    body.admin-doctors-page .admin-doctors-screen,
+    body.admin-orders-page .admin-orders-screen,
+    body.admin-chat-page .admin-chat-screen {
+        width: 100%;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    body.admin-doctors-page .admin-doctors-header,
+    body.admin-orders-page .admin-orders-header,
+    body.admin-chat-page .admin-chat-header {
+        border-radius: 0 0 26px 26px;
+    }
 }
 
 .admin-prescription-card .admin-order-section-heading { align-items: flex-start; }
@@ -1055,6 +1113,7 @@ body.admin-chat-page { --chat-navy: #10183f; --chat-lime: #c9f64b; --chat-ink: #
 .admin-chat-day-separator span { padding: 5px 9px; border: 1px solid #edf0f4; border-radius: 15px; background: white; color: #8993a1; font-size: 8px; }
 .admin-chat-message-group { display: grid; gap: 9px; margin-bottom: 16px; }
 .admin-chat-bubble { display: grid; max-width: 83%; gap: 6px; padding: 10px 12px 7px; border: 1px solid #e9edf2; border-radius: 13px 13px 13px 3px; background: white; box-shadow: 0 2px 5px rgb(22 38 60 / 4%); }
+.admin-chat-attachment { justify-self: start; margin: -4px 0 5px 12px; color: var(--chat-navy); font-size: 9px; font-weight: 700; text-decoration: none; }
 .admin-chat-bubble p { margin: 0; color: var(--chat-ink); font-size: 10px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .admin-chat-bubble time { justify-self: end; color: #8b96a5; font-size: 8px; }
 .admin-chat-bubble-admin { justify-self: end; border-color: #e1edc6; border-radius: 13px 13px 3px 13px; background: #f0f7df; }
@@ -1071,7 +1130,7 @@ body.admin-chat-page { --chat-navy: #10183f; --chat-lime: #c9f64b; --chat-ink: #
 .admin-chat-send svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
 .admin-chat-validation { margin: 5px 8px 0; color: #b52e3c; font-size: 9px; }
 .admin-chat-waiting { margin: 0; padding: 12px 10px; border-radius: 10px; background: #f5f7fa; color: var(--chat-muted); font-size: 9px; text-align: center; }
-.admin-chat-quick-dialog { width: min(402px, calc(100% - 24px)); max-height: min(82dvh, 650px); padding: 18px; overflow-y: auto; border: 0; border-radius: 20px; color: var(--chat-ink); box-shadow: 0 20px 70px rgb(10 20 45 / 25%); }
+.admin-chat-quick-dialog { position: fixed; top: 50%; left: 50%; width: min(402px, calc(100% - 24px)); max-height: min(82dvh, 650px); margin: 0; padding: 18px; overflow-y: auto; transform: translate(-50%, -50%); border: 0; border-radius: 20px; color: var(--chat-ink); box-shadow: 0 20px 70px rgb(10 20 45 / 25%); }
 .admin-chat-quick-dialog::backdrop { background: rgb(11 19 47 / 48%); backdrop-filter: blur(2px); }
 .admin-chat-dialog-heading { display: flex; justify-content: space-between; gap: 10px; }
 .admin-chat-dialog-heading > div > span { color: #8994a2; font-size: 8px; font-weight: 700; letter-spacing: .1em; }
@@ -1085,9 +1144,9 @@ body.admin-chat-page { --chat-navy: #10183f; --chat-lime: #c9f64b; --chat-ink: #
 .admin-chat-quick-cancel { width: 100%; min-height: 38px; border: 1px solid var(--chat-line); border-radius: 10px; background: white; color: var(--chat-navy); font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
 
 @media (min-width: 760px) {
-    body.admin-chat-page { min-height: 100dvh; padding: 24px; background: #edf2ef; }
+    body.admin-chat-page { padding: 24px; background: #edf2ef; }
     .admin-chat-screen { width: min(100%, 1120px); height: min(920px, calc(100dvh - 48px)); border: 1px solid #e4ebe7; border-radius: 22px; box-shadow: 0 18px 48px rgb(16 43 61 / 12%); }
-    .admin-chat-header { height: 132px; padding-right: 36px; padding-left: 36px; border-radius: 21px 21px 0 0; }
+    .admin-chat-header { height: 132px; padding-right: 36px; padding-left: 36px; border-radius: 0 0 26px 26px; }
     .admin-chat-header > h1 { margin-top: 22px; font-size: 22px; }
     .admin-chat-content { inset: 132px 0 82px; padding: 28px 38px 30px; }
     .admin-chat-heading, .admin-chat-search, .admin-chat-filters, .admin-chat-thread-list, .admin-chat-pagination { width: min(100%, 900px); margin-right: auto; margin-left: auto; }
@@ -1116,5 +1175,77 @@ body.admin-chat-page { --chat-navy: #10183f; --chat-lime: #c9f64b; --chat-ink: #
     .admin-chat-composer { width: min(100%, 820px); min-height: 48px; margin: 0 auto; padding: 6px 7px; }
     .admin-chat-composer textarea { font-size: 12px; }
     .admin-chat-quick-dialog { width: min(480px, calc(100% - 32px)); padding: 22px; }
-    body.beranda-page .admin-bottom-nav { height: 82px; padding-right: clamp(30px, 9vw, 110px); padding-left: clamp(30px, 9vw, 110px); border-radius: 0 0 21px 21px; }
+    body.beranda-page .admin-bottom-nav { height: 82px; padding-right: clamp(30px, 9vw, 110px); padding-left: clamp(30px, 9vw, 110px); border-radius: 21px 21px 0 0; }
+}
+
+.admin-doctor-search input { font-size: 14px; }
+.admin-doctor-add { font-size: 12px; }
+.admin-doctors-count, .admin-doctor-status { font-size: 13px; }
+.admin-doctor-copy h2 { font-size: 15px; }
+.admin-doctor-copy p { font-size: 13px; }
+.admin-doctor-actions a, .admin-doctor-actions button { min-height: 29px; font-size: 11px; }
+.admin-doctors-empty, .admin-placeholder-content p { font-size: 14px; }
+
+.admin-orders-eyebrow, .admin-detail-caption { font-size: 11px; }
+.admin-orders-heading h2 { font-size: 23px; }
+.admin-orders-subtitle { font-size: 13px; }
+.admin-orders-total { font-size: 12px; }
+.admin-order-search input, .admin-order-search button { font-size: 13px; }
+.admin-order-filters a { font-size: 12px; }
+.admin-order-id, .admin-order-customer strong { font-size: 13px; }
+.admin-order-card time, .admin-order-customer span:not(.admin-order-avatar), .admin-order-card-bottom > div span { font-size: 11px; }
+.admin-order-badge { font-size: 11px; }
+.admin-order-card-bottom > div strong { font-size: 14px; }
+.admin-order-card-bottom > a { font-size: 12px; }
+.admin-order-flash, .admin-orders-empty p { font-size: 13px; }
+.admin-order-detail-top h2 { font-size: 17px; }
+.admin-order-meta-grid span, .admin-order-address > span { font-size: 11px; }
+.admin-order-meta-grid strong, .admin-order-address p { font-size: 12px; }
+.admin-order-section-heading h2 { font-size: 15px; }
+.admin-order-section-heading > span { font-size: 11px; }
+.admin-order-product-copy strong, .admin-order-product > strong { font-size: 12px; }
+.admin-order-product-copy span, .admin-order-total span, .admin-order-prescription { font-size: 11px; }
+.admin-order-total strong { font-size: 16px; }
+.admin-order-update-button { font-size: 14px; }
+.admin-order-dialog-kicker, .admin-order-dialog label, .admin-order-dialog-actions button { font-size: 12px; }
+.admin-order-dialog form > p { font-size: 13px; }
+.admin-order-dialog select { font-size: 13px; }
+.admin-prescription-card .admin-order-section-heading p { font-size: 11px; }
+.admin-prescription-copy strong, .admin-prescription-view { font-size: 12px; }
+.admin-prescription-copy span { font-size: 11px; }
+.admin-prescription-status, .admin-prescription-review-actions button { font-size: 11px; }
+
+.admin-chat-eyebrow { font-size: 11px; }
+.admin-chat-heading h2 { font-size: 22px; }
+.admin-chat-heading p { font-size: 12px; }
+.admin-chat-heading > span { font-size: 11px; }
+.admin-chat-search input, .admin-chat-search button { font-size: 13px; }
+.admin-chat-filters a { font-size: 11px; }
+.admin-chat-thread-top strong { font-size: 13px; }
+.admin-chat-thread-top time, .admin-chat-preview { font-size: 11px; }
+.admin-chat-thread-status { font-size: 10px; }
+.admin-chat-empty h3 { font-size: 15px; }
+.admin-chat-empty p { font-size: 12px; }
+.admin-chat-profile h1 { font-size: 15px; }
+.admin-chat-profile p { font-size: 11px; }
+.admin-chat-day-separator span { font-size: 10px; }
+.admin-chat-bubble p { font-size: 13px; }
+.admin-chat-bubble time, .admin-chat-admin-label { font-size: 10px; }
+.admin-chat-attachment, .admin-chat-validation, .admin-chat-waiting { font-size: 11px; }
+.admin-chat-composer textarea { font-size: 13px; }
+.admin-chat-dialog-heading > div > span, .admin-chat-dialog-heading p { font-size: 11px; }
+.admin-chat-dialog-heading h2 { font-size: 18px; }
+.admin-chat-quick-list button { font-size: 13px; }
+.admin-chat-quick-list button span, .admin-chat-quick-cancel { font-size: 12px; }
+
+body.admin-chat-page .admin-chat-screen {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }

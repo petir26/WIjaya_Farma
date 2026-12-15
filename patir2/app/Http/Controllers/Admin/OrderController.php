@@ -54,6 +54,12 @@ class OrderController extends Controller
 
         $order->update(['status' => $data['status']]);
 
+        if ($order->payment_method === 'QRIS' && in_array($data['status'], ['diproses', 'dikirim', 'selesai'], true)) {
+            $order->update(['payment_status' => 'sudah_dibayar']);
+        } elseif ($order->payment_method === 'QRIS' && in_array($data['status'], ['menunggu_pembayaran', 'dibatalkan'], true)) {
+            $order->update(['payment_status' => 'belum_dibayar']);
+        }
+
         if ($order->shipment) {
             $shipmentStatus = match ($data['status']) {
                 'dikirim' => 'dikirim',

@@ -22,6 +22,9 @@
                 <div class="admin-chat-day-separator"><span>{{ $message->created_at->translatedFormat('d F Y') }}</span></div>
                 <article class="admin-chat-message-group" id="message-{{ $message->id }}">
                     <div class="admin-chat-bubble admin-chat-bubble-customer"><p>{{ $message->message }}</p><time datetime="{{ $message->created_at->toIso8601String() }}">{{ $message->created_at->format('H:i') }}</time></div>
+                    @if ($message->attachment_path)
+                        <a class="admin-chat-attachment" href="{{ route('admin.chat.attachment', $message) }}" target="_blank" rel="noopener">Lihat lampiran</a>
+                    @endif
                     @if ($message->admin_reply)
                         <div class="admin-chat-bubble admin-chat-bubble-admin"><span class="admin-chat-admin-label">Balasan Admin</span><p>{{ $message->admin_reply }}</p><time datetime="{{ $message->updated_at->toIso8601String() }}">{{ $message->updated_at->format('H:i') }}</time></div>
                     @endif
@@ -60,6 +63,12 @@
         <script>
             const quickDialog = document.querySelector('#quick-replies-dialog');
             const replyInput = document.querySelector('#chat-reply');
+            replyInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+                    event.preventDefault();
+                    replyInput.form.requestSubmit();
+                }
+            });
             document.querySelector('[data-open-quick-replies]').addEventListener('click', () => quickDialog.showModal());
             document.querySelectorAll('[data-close-quick-replies]').forEach((button) => button.addEventListener('click', () => quickDialog.close()));
             document.querySelectorAll('[data-quick-reply]').forEach((button) => button.addEventListener('click', () => {

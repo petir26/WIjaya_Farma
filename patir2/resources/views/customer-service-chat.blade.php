@@ -88,40 +88,45 @@
         const attachmentInputs = [document.querySelector('#chat-attachment'), document.querySelector('#chat-camera')];
         const attachmentStatus = document.querySelector('#chat-attachment-status');
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-        let consultationId = new URLSearchParams(window.location.search).get('consultation');
         let chatMessages = [];
 
         const renderMessages = (messages) => {
             chatMessages = messages || [];
             chatStream.replaceChildren();
             chatMessages.forEach((item) => {
-                const bubble = document.createElement('div');
-                bubble.className = item.sender_type === 'doctor' ? 'chat-incoming-message' : 'chat-outgoing-message';
-                if (item.message) {
+                const addBubble = (message, className, attachmentUrl = null) => {
+                    const bubble = document.createElement('div');
+                    bubble.className = className;
                     const text = document.createElement('span');
-                    text.textContent = item.message;
+                    text.textContent = message;
                     bubble.append(text);
-                }
-                if (item.attachment_url) {
-                    const image = document.createElement('img');
-                    image.src = item.attachment_url;
-                    image.alt = 'Foto yang dikirim';
-                    image.loading = 'lazy';
-                    bubble.append(image);
-                }
-                chatStream.append(bubble);
+                    if (attachmentUrl) {
+                        const image = document.createElement('img');
+                        image.src = attachmentUrl;
+                        image.alt = 'Foto yang dikirim';
+                        image.loading = 'lazy';
+                        bubble.append(image);
+                    }
+                    chatStream.append(bubble);
+                };
+
+                addBubble(item.message, 'chat-outgoing-message', item.attachment_url);
+                if (item.admin_reply) addBubble(item.admin_reply, 'chat-incoming-message');
             });
             chatStream.scrollTop = chatStream.scrollHeight;
         };
 
-        if (consultationId) {
-            fetch(`{{ url('/client/consultations') }}/${consultationId}`, {
+        const loadMessages = async () => {
+            const response = await fetch('{{ route('client.customer-service.index') }}', {
                 headers: { 'Accept': 'application/json' }
-            })
-            .then((res) => res.ok ? res.json() : Promise.reject())
-            .then((result) => renderMessages(result.consultation.messages))
-            .catch(() => { consultationId = null; });
-        }
+            });
+            if (!response.ok) throw new Error('Pesan customer service tidak dapat dimuat.');
+            const result = await response.json();
+            renderMessages(result.messages);
+        };
+
+        loadMessages().catch((error) => console.error(error));
+        window.setInterval(() => loadMessages().catch((error) => console.error(error)), 5000);
 
         chatForm.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -133,19 +138,11 @@
             sendButton.disabled = true;
 
             try {
-                const endpoint = consultationId 
-                    ? `{{ url('/client/consultations') }}/${consultationId}/messages` 
-                    : '{{ route('client.consultations.store') }}';
                 const body = new FormData();
-                if (consultationId) {
-                    if (message) body.append('message', message);
-                } else {
-                    body.append('doctor_name', 'Customer Service');
-                    body.append('complaint', message || 'Foto terlampir');
-                }
+                if (message) body.append('message', message);
                 if (attachment) body.append('attachment', attachment);
 
-                const response = await fetch(endpoint, {
+                const response = await fetch('{{ route('client.customer-service.store') }}', {
                     method: 'POST',
                     headers: {
                         'Accept': 'application/json',
@@ -161,14 +158,7 @@
                     return;
                 }
 
-                if (!consultationId) {
-                    // Sesi konsultasi CS baru berhasil dibuat
-                    consultationId = result.consultation.id;
-                    history.replaceState({}, '', `?consultation=${consultationId}`);
-                    renderMessages(result.consultation.messages);
-                } else {
-                    renderMessages([...chatMessages, result.item]);
-                }
+                renderMessages([...chatMessages, result.item]);
 
                 chatMessage.value = '';
                 attachmentInputs.forEach((input) => { input.value = ''; });
