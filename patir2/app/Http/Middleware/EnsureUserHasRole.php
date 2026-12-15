@@ -14,6 +14,7 @@ class EnsureUserHasRole
         $allowedRoles = $role === 'doctor' ? ['doctor', 'dokter'] : [$role];
 
         abort_unless(in_array($actualRole, $allowedRoles, true), 403);
+        abort_if($role === 'doctor' && ! $request->user()->doctor_is_active, 403);
 
         return $next($request);
     }

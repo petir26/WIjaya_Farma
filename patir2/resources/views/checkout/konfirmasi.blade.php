@@ -52,6 +52,13 @@
                 <p class="summary-empty" id="summary-empty" hidden>Keranjang masih kosong. <a href="{{ route('toko') }}">Kembali ke Toko</a></p>
             </section>
 
+            <section class="confirm-section prescription-section" id="prescription-section" hidden>
+                <p class="confirm-eyebrow">Upload Prescription</p>
+                <h2>Unggah Resep Dokter</h2>
+                <p class="prescription-help" id="prescription-help">Lampirkan resep dokter agar apoteker dapat meninjau pesanan Anda.</p>
+                <div class="prescription-upload-list" id="prescription-upload-list"></div>
+            </section>
+
             <section class="confirm-section payment-section">
                 <p class="confirm-eyebrow">Payment Method</p>
                 <h2>Metode Pembayaran</h2>
@@ -59,7 +66,6 @@
                     <div class="payment-options">
                         <span><i class="payment-badge ovo-badge">ovo</i>OVO</span>
                         <span><i class="payment-badge gopay-badge">G</i>GoPay</span>
-                        <span><img class="payment-qris-logo" src="{{ asset('images/qris-logo.png') }}" alt="">QRIS</span>
                     </div>
                     <button type="button" id="choose-payment">Pilih Metode</button>
                 </div>
@@ -76,11 +82,18 @@
     </main>
 
     <dialog class="checkout-action-dialog" id="payment-dialog" aria-labelledby="payment-dialog-title">
-        <h2 id="payment-dialog-title">Pilih Metode Pembayaran</h2>
-        <button type="button" class="payment-choice" data-payment="OVO"><i class="payment-badge ovo-badge">ovo</i> OVO <span>›</span></button>
-        <button type="button" class="payment-choice" data-payment="GoPay"><i class="payment-badge gopay-badge">G</i> GoPay <span>›</span></button>
-        <button type="button" class="payment-choice" data-payment="QRIS"><img class="payment-qris-logo" src="{{ asset('images/qris-logo.png') }}" alt=""> QRIS <span>›</span></button>
-        <button type="button" class="action-dialog-cancel" data-close-payment>Tutup</button>
+        <div class="payment-dialog-handle" aria-hidden="true"></div>
+        <div class="payment-dialog-heading">
+            <div><span class="payment-dialog-eyebrow">PEMBAYARAN</span><h2 id="payment-dialog-title">Pilih Metode Pembayaran</h2><p>Pilih metode pembayaran yang ingin Anda gunakan.</p></div>
+            <button type="button" class="payment-dialog-close" data-close-payment aria-label="Tutup pilihan pembayaran">×</button>
+        </div>
+        <div class="payment-choice-list" role="radiogroup" aria-label="Metode pembayaran">
+            <button type="button" class="payment-choice" role="radio" aria-checked="false" data-payment="OVO"><i class="payment-badge ovo-badge">ovo</i><span class="payment-choice-copy"><strong>OVO</strong><small>Bayar dengan saldo OVO</small></span><span class="payment-choice-indicator" aria-hidden="true"></span></button>
+            <button type="button" class="payment-choice" role="radio" aria-checked="false" data-payment="GoPay"><i class="payment-badge gopay-badge">G</i><span class="payment-choice-copy"><strong>GoPay</strong><small>Bayar dengan saldo GoPay</small></span><span class="payment-choice-indicator" aria-hidden="true"></span></button>
+            <button type="button" class="payment-choice" role="radio" aria-checked="false" data-payment="QRIS"><img class="payment-qris-logo" src="{{ asset('images/qris-logo.png') }}" alt=""><span class="payment-choice-copy"><strong>QRIS</strong><small>Scan QR menggunakan aplikasi bank atau e-wallet</small></span><span class="payment-choice-indicator" aria-hidden="true"></span></button>
+        </div>
+        <button type="button" class="payment-dialog-confirm" id="confirm-payment-choice" disabled>Pilih Metode</button>
+        <button type="button" class="payment-dialog-cancel" data-close-payment>Kembali</button>
     </dialog>
     <dialog class="qr-payment-dialog" id="qr-dialog" aria-labelledby="qr-dialog-title">
         <div class="qr-payment-card">
@@ -94,6 +107,7 @@
     <script>
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
         let orderCart = [];
+        let uploadedPrescriptions = [];
         let paymentMethod = '';
         let selectedAddressId = null;
         const formatRupiah = (amount) => `Rp ${new Intl.NumberFormat('id-ID').format(amount)}`;
@@ -109,6 +123,28 @@
                     <b>${formatRupiah(Number(item.product.price) * Number(item.quantity))}</b>
                 </article>`).join('');
         };
+        const renderPrescriptionUploads = () => {
+            const section = document.querySelector('#prescription-section');
+            const list = document.querySelector('#prescription-upload-list');
+            const requiredProducts = orderCart.filter((item) => item.product.requires_prescription);
+            const uploadProducts = requiredProducts.length > 0 ? requiredProducts : orderCart.slice(0, 1);
+            section.hidden = orderCart.length === 0;
+            document.querySelector('#prescription-help').textContent = requiredProducts.length > 0
+                ? 'Obat tertentu membutuhkan resep dokter. Unggah resep yang sesuai untuk melanjutkan pesanan.'
+                : 'Lampirkan resep dokter secara opsional agar apoteker dapat meninjau pesanan Anda.';
+            list.innerHTML = uploadProducts.map((item) => {
+                const existing = uploadedPrescriptions.filter((prescription) => Number(prescription.product_id) === Number(item.product.id)).at(0);
+                return `
+                    <div class="prescription-upload-item">
+                        <span class="prescription-product-name">${escapeHtml(item.product.name)}</span>
+                        <label class="prescription-upload-card" for="prescription-file-${escapeHtml(item.product.id)}">
+                            <span class="prescription-upload-copy"><strong data-prescription-file-name="${escapeHtml(item.product.id)}">${existing ? escapeHtml(existing.original_name) : 'Unggah file berformat .jpg, .png, dan .pdf'}</strong><small data-prescription-upload-status="${escapeHtml(item.product.id)}" role="status" aria-live="polite">${existing ? 'Resep terunggah · Siap ditinjau apoteker' : 'Maksimal ukuran file 5 MB'}</small></span>
+                            <span class="prescription-paperclip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8.5 12.5 7.1-7.1a3.5 3.5 0 0 1 4.9 5l-9.4 9.4a5 5 0 0 1-7.1-7.1l9-9"/></svg></span>
+                            <input id="prescription-file-${escapeHtml(item.product.id)}" class="prescription-file-input" type="file" accept=".jpg,.jpeg,.png,.pdf,application/pdf,image/jpeg,image/png" data-prescription-product="${escapeHtml(item.product.id)}" aria-label="Unggah resep untuk ${escapeHtml(item.product.name)}">
+                        </label>
+                    </div>`;
+            }).join('');
+        };
         const loadCheckout = async () => {
             const [cartResponse, profileResponse] = await Promise.all([
                 fetch('{{ route('client.cart.index') }}', { headers: { 'Accept': 'application/json' } }),
@@ -121,6 +157,7 @@
             const prescriptionResponse = await fetch('{{ route('client.prescriptions.index') }}', { headers: { 'Accept': 'application/json' } });
             const prescriptionData = prescriptionResponse.ok ? await prescriptionResponse.json() : { prescriptions: [] };
             if (cartResponse.ok) orderCart = cartData.items;
+            uploadedPrescriptions = prescriptionData.prescriptions || [];
             const selectedAddress = addressData.addresses.find((address) => address.is_default) || addressData.addresses[0];
             if (selectedAddress) {
                 selectedAddressId = selectedAddress.id;
@@ -128,24 +165,85 @@
             } else if (profileResponse.ok && profileData.client.address) {
                 document.querySelector('#shipping-address').textContent = profileData.client.address;
             }
-            window.availablePrescriptionIds = prescriptionData.prescriptions.map((prescription) => prescription.id);
             renderSummary();
+            renderPrescriptionUploads();
         };
+        document.querySelector('#prescription-upload-list').addEventListener('change', async (event) => {
+            const input = event.target.closest('[data-prescription-product]');
+            const file = input?.files?.[0];
+            if (!input || !file) return;
+
+            const productId = input.dataset.prescriptionProduct;
+            const status = document.querySelector(`[data-prescription-upload-status="${productId}"]`);
+            const fileName = document.querySelector(`[data-prescription-file-name="${productId}"]`);
+            const body = new FormData();
+            body.append('product_id', productId);
+            body.append('file', file);
+            status.textContent = 'Mengunggah resep...';
+            input.disabled = true;
+
+            try {
+                const response = await fetch('{{ route('client.prescriptions.store') }}', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+                    body,
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || Object.values(result.errors || {}).flat()[0] || 'Resep gagal diunggah.');
+
+                uploadedPrescriptions = [result.prescription, ...uploadedPrescriptions.filter((prescription) => Number(prescription.product_id) !== Number(productId))];
+                fileName.textContent = result.prescription.original_name;
+                status.textContent = 'Resep terunggah · Siap ditinjau apoteker';
+            } catch (error) {
+                status.textContent = error.message || 'Resep gagal diunggah. Coba lagi.';
+                input.value = '';
+            } finally {
+                input.disabled = false;
+            }
+        });
         const paymentDialog = document.querySelector('#payment-dialog');
         const qrDialog = document.querySelector('#qr-dialog');
-        document.querySelector('#choose-payment').addEventListener('click', () => paymentDialog.showModal());
-        document.querySelector('[data-close-payment]').addEventListener('click', () => paymentDialog.close());
+        let pendingPaymentMethod = '';
+        const openPaymentDialog = () => {
+            pendingPaymentMethod = paymentMethod;
+            document.querySelectorAll('[data-payment]').forEach((option) => {
+                const selected = option.dataset.payment === pendingPaymentMethod;
+                option.classList.toggle('is-selected', selected);
+                option.setAttribute('aria-checked', String(selected));
+            });
+            document.querySelector('#confirm-payment-choice').disabled = !pendingPaymentMethod;
+            paymentDialog.showModal();
+        };
+        document.querySelector('#choose-payment').addEventListener('click', openPaymentDialog);
+        document.querySelectorAll('[data-close-payment]').forEach((button) => button.addEventListener('click', () => paymentDialog.close()));
         document.querySelectorAll('[data-payment]').forEach((button) => button.addEventListener('click', () => {
-            paymentMethod = button.dataset.payment;
+            pendingPaymentMethod = button.dataset.payment;
+            document.querySelectorAll('[data-payment]').forEach((option) => {
+                const selected = option === button;
+                option.classList.toggle('is-selected', selected);
+                option.setAttribute('aria-checked', String(selected));
+            });
+            document.querySelector('#confirm-payment-choice').disabled = false;
+        }));
+        document.querySelector('#confirm-payment-choice').addEventListener('click', () => {
+            if (!pendingPaymentMethod) return;
+            paymentMethod = pendingPaymentMethod;
             document.querySelector('#choose-payment').textContent = paymentMethod;
             paymentDialog.close();
-        }));
+        });
         document.querySelectorAll('[name="fulfillment_method"]').forEach((input) => input.addEventListener('change', () => {
             document.querySelector('.address-section').hidden = input.value === 'pickup';
             document.querySelector('.pharmacy-section').classList.toggle('is-pickup-selected', input.value === 'pickup');
         }));
         document.querySelector('#place-order').addEventListener('click', async () => {
             if (!orderCart.length) { window.location.href = '{{ route('toko') }}'; return; }
+            const requiredProductIds = orderCart.filter((item) => item.product.requires_prescription).map((item) => Number(item.product.id));
+            const missingPrescription = requiredProductIds.some((productId) => !uploadedPrescriptions.some((prescription) => Number(prescription.product_id) === productId));
+            if (missingPrescription) {
+                window.alert('Unggah resep dokter untuk setiap obat yang memerlukannya sebelum membuat pesanan.');
+                document.querySelector('#prescription-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
             if (!paymentMethod) { paymentDialog.showModal(); return; }
             if (document.querySelector('[name="fulfillment_method"]:checked').value === 'delivery' && !selectedAddressId) {
                 window.alert('Tambahkan alamat pengiriman terlebih dahulu.');
@@ -164,7 +262,7 @@
                         saved_address_id: selectedAddressId,
                         pharmacy_branch: localStorage.getItem('wijaya-pharmacy-branch') || 'Banjarmasin Tengah',
                         payment_method: paymentMethod,
-                        prescription_ids: window.availablePrescriptionIds || [],
+                        prescription_ids: [...new Set(uploadedPrescriptions.filter((prescription) => orderCart.some((item) => Number(item.product.id) === Number(prescription.product_id))).map((prescription) => prescription.id))],
                     }),
                 });
                 const result = await response.json();

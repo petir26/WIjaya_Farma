@@ -112,8 +112,7 @@
             </a>
             <a class="nav-tab" href="{{ route('riwayat') }}">
                 <svg viewBox="0 0 36 36" aria-hidden="true">
-                    <path d="M18 4C9.7 4 3 6.8 3 10.2v21.3c4.3-2.6 9.4-3.9 15-3.9s10.7 1.3 15 3.9V10.2C33 6.8 26.3 4 18 4Z" />
-                    <path d="M18 5v23" />
+                    <path d="M3 6c6-2 11-1 15 2 4-3 9-4 15-2v24c-6-2-11-1-15-2-4-3-9-4-15-2zM18 8v24" />
                 </svg>
                 <span>Riwayat</span>
             </a>

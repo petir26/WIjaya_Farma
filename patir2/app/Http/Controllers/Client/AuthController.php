@@ -23,6 +23,12 @@ class AuthController extends Controller
             return back()->withErrors(['email' => 'Email atau password tidak valid.'])->onlyInput('email');
         }
 
+        if (in_array($request->user()->role, ['doctor', 'dokter'], true) && ! $request->user()->doctor_is_active) {
+            Auth::logout();
+
+            return back()->withErrors(['email' => 'Akun dokter ini sudah tidak aktif.'])->onlyInput('email');
+        }
+
         $request->session()->regenerate();
 
         if ($request->user()->role === 'admin') {

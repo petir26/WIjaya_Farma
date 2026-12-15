@@ -13,14 +13,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="beranda-page consultation-page">
-    @php
-        $doctors = [
-            ['name' => 'Dr. Jon D Ojan', 'experience' => '8 Tahun Pengalaman', 'rating' => '4.9', 'image' => 'dr-jon.png', 'image_class' => 'doctor-photo--jon', 'slug' => 'jon-d-ojan'],
-            ['name' => 'Ir. Dr. Syarif', 'experience' => '40 Tahun Pengalaman', 'rating' => '5.0', 'image' => 'dr-syarif.png', 'image_class' => 'doctor-photo--syarif', 'slug' => 'syarif'],
-            ['name' => 'Dr. Fatir D H', 'experience' => '100 Tahun Pengalaman', 'rating' => '4.9', 'image' => 'dr-fatir.png', 'image_class' => 'doctor-photo--fatir', 'slug' => 'fatir-d-h'],
-        ];
-    @endphp
-
     <div class="beranda-screen consultation-screen" style="--consultation-pattern: url('{{ asset('images/konsultasi/background.png') }}')">
         <header class="consultation-header">
             <div class="status-bar" aria-label="Waktu 9:41">
@@ -35,17 +27,23 @@
         </header>
 
         <main class="consultation-content" aria-labelledby="available-doctors">
-            <h2 id="available-doctors">Dokter Umum Tersedia</h2>
+            <h2 id="available-doctors">Dokter Tersedia</h2>
             <div class="doctor-list">
                 @foreach ($doctors as $doctor)
                     <article class="doctor-card">
-                        <img class="doctor-photo {{ $doctor['image_class'] }}" src="{{ asset('images/konsultasi/'.$doctor['image']) }}" alt="Foto {{ $doctor['name'] }}">
-                        <div class="doctor-rating" aria-label="Rating {{ $doctor['rating'] }} dari 5">
+                        @php($doctorReviewStats = $doctorReviews[$doctor['name']] ?? null)
+                        @php($doctorRating = $doctorReviewStats ? number_format((float) $doctorReviewStats->average_rating, 1) : '—')
+                        @if ($doctor['image_url'])
+                            <img class="doctor-photo" src="{{ $doctor['image_url'] }}" alt="Foto {{ $doctor['name'] }}">
+                        @else
+                            <div class="doctor-photo-placeholder" aria-hidden="true">{{ collect(explode(' ', $doctor['name']))->filter()->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->join('') }}</div>
+                        @endif
+                        <a class="doctor-rating" href="{{ route('client.doctors.reviews.index', ['doctorSlug' => $doctor['slug']]) }}" aria-label="Lihat {{ (int) ($doctorReviewStats->review_count ?? 0) }} ulasan untuk {{ $doctor['name'] }}">
                             <img src="{{ asset('images/konsultasi/star.png') }}" alt="">
-                            <span>{{ $doctor['rating'] }}</span>
-                        </div>
+                            <span>{{ $doctorRating }} · {{ (int) ($doctorReviewStats->review_count ?? 0) }}</span>
+                        </a>
                         <h3>{{ $doctor['name'] }}</h3>
-                        <p class="doctor-specialty">Dokter Umum</p>
+                        <p class="doctor-specialty">{{ $doctor['specialty'] }}</p>
                         <div class="doctor-experience">
                             <img src="{{ asset('images/konsultasi/work-time.png') }}" alt="">
                             <span>{{ $doctor['experience'] }}</span>
@@ -73,7 +71,7 @@
                 <span>Konsultasi</span>
             </a>
             <a class="nav-tab" href="{{ route('riwayat') }}">
-                <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4C9.7 4 3 6.8 3 10.2v21.3c4.3-2.6 9.4-3.9 15-3.9s10.7 1.3 15 3.9V10.2C33 6.8 26.3 4 18 4Z" /><path d="M18 5v23" /></svg>
+                <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 6c6-2 11-1 15 2 4-3 9-4 15-2v24c-6-2-11-1-15-2-4-3-9-4-15-2zM18 8v24" /></svg>
                 <span>Riwayat</span>
             </a>
             <a class="nav-tab" href="{{ route('profil') }}">

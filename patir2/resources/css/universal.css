@@ -1,0 +1,851 @@
+:root {
+    --color-primary: #17364b;
+    --color-primary-dark: #10183b;
+    --color-primary-light: #214b61;
+    --color-accent-lime: #dbf368;
+    --header-gradient: linear-gradient(90deg, #1e2d63 0%, #121b4e 50%, #11153a 100%);
+    --navigation-gradient: linear-gradient(270deg, #1e2d63 0%, #121b4e 50%, #11153a 100%);
+    --motif-background: url('../images/background-motif.png');
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.beranda-page,
+body.auth-page,
+body.order-confirm-page,
+body.address-picker-page,
+body.checkout-page,
+body.consultation-page,
+body.history-page,
+body.profile-page,
+body.customer-service-page,
+body.doctor-chat-page,
+body.admin-store-page,
+body.admin-product-form-page {
+    background-color: #f5f8f6;
+    background-image: var(--motif-background);
+    background-position: left top;
+    background-repeat: repeat;
+    background-size: 320px auto;
+}
+
+.beranda-screen,
+.home-screen,
+.auth-screen,
+.order-confirm-screen,
+.address-picker-screen,
+.product-detail-screen,
+.checkout-screen,
+.consultation-screen,
+.history-screen,
+.profile-screen,
+.customer-service-screen,
+.doctor-chat-screen,
+.doctor-inbox-screen,
+.admin-store-screen,
+.admin-product-form-screen {
+    background-color: #fff;
+    background-image: var(--motif-background);
+    background-position: left top;
+    background-repeat: repeat;
+    background-size: 320px auto;
+}
+
+.beranda-page .beranda-header,
+.beranda-page .home-header,
+.beranda-page .consultation-header,
+.beranda-page .history-header,
+.beranda-page .profile-header,
+.beranda-page .customer-service-header,
+.beranda-page .doctor-chat-header,
+.doctor-inbox-header,
+.doctor-profile-header,
+.doctor-chat-header,
+.admin-store-header,
+.admin-form-header,
+.order-confirm-header,
+.address-picker-header,
+.checkout-header,
+.product-detail-header,
+.auth-header,
+.auth-footer {
+    background: var(--header-gradient);
+}
+
+.beranda-bottom-nav,
+.doctor-portal-nav,
+.admin-bottom-nav {
+    background: var(--navigation-gradient);
+}
+
+.beranda-page .beranda-bottom-nav {
+    bottom: 0;
+    height: calc(78px + env(safe-area-inset-bottom, 0px));
+    align-items: flex-start;
+    justify-content: space-around;
+    gap: 0;
+    padding: 8px 8px env(safe-area-inset-bottom, 0px);
+    border-radius: 28px 28px 0 0;
+    background: var(--navigation-gradient);
+    box-shadow: 0 -7px 20px rgb(16 24 59 / 16%);
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab,
+.beranda-page .beranda-bottom-nav .nav-tab:nth-child(3) {
+    position: relative;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    width: auto;
+    min-width: 0;
+    height: 64px;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    font-size: clamp(8px, 2.7vw, 11px);
+    font-weight: 600;
+    line-height: 12px;
+    text-align: center;
+    white-space: normal;
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab > svg,
+.beranda-page .beranda-bottom-nav .nav-tab:nth-child(3) > svg {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    stroke-width: 2.3;
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab svg.profile-icon {
+    fill: none;
+    stroke: currentColor;
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab.active {
+    isolation: isolate;
+    top: -20px;
+    height: 90px;
+    flex: 1 1 0;
+    gap: 4px;
+    padding-top: 16px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #10183b;
+    font-size: clamp(8px, 2.7vw, 11px);
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab.active > svg {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+    color: inherit;
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab.active::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0 -4px 0;
+    border-radius: 20px 20px 0 0;
+    background: #dbf368;
+    content: '';
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab.active > svg,
+.beranda-page .beranda-bottom-nav .nav-tab.active > span {
+    position: relative;
+    z-index: 1;
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab:hover,
+.beranda-page .beranda-bottom-nav .nav-tab.active:hover {
+    background: transparent;
+}
+
+.beranda-page .beranda-bottom-nav .nav-tab.active:hover {
+    color: #10183b;
+}
+
+.toko-page .beranda-content {
+    inset-block-start: 203px;
+    padding-top: 18px;
+}
+
+.doctor-portal-nav {
+    bottom: 0;
+    height: calc(78px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-radius: 28px 28px 0 0;
+    background: var(--navigation-gradient);
+    box-shadow: 0 -7px 20px rgb(16 24 59 / 16%);
+}
+
+.doctor-portal-tab {
+    position: relative;
+    z-index: 1;
+    width: min(50%, 180px);
+    height: 64px;
+    flex: 1 1 0;
+    gap: 3px;
+    border-radius: 0;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13px;
+}
+
+.doctor-portal-tab svg {
+    width: 26px;
+    height: 26px;
+}
+
+.doctor-portal-tab--active {
+    isolation: isolate;
+    height: 90px;
+    align-self: flex-start;
+    margin-top: -12px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #10183b;
+}
+
+.doctor-portal-tab--active::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0 -4px 0;
+    border-radius: 20px 20px 0 0;
+    background: #dbf368;
+    content: '';
+}
+
+.doctor-portal-tab--active > svg,
+.doctor-portal-tab--active > span {
+    position: relative;
+    z-index: 1;
+}
+
+.nav-tab:focus-visible,
+.doctor-portal-tab:focus-visible {
+    outline: 2px solid #dbf368;
+    outline-offset: -2px;
+}
+
+.consultation-screen::before,
+.doctor-chat-screen::before,
+.history-screen::before,
+.profile-screen::before,
+.customer-service-screen::before {
+    display: none;
+}
+
+.product-detail-screen,
+.checkout-content,
+.consultation-content,
+.history-content,
+.profile-content,
+.customer-service-content,
+.doctor-chat-stream,
+.admin-store-content,
+.admin-product-form-content,
+.doctor-inbox-list,
+.order-confirm-content {
+    background-color: transparent;
+}
+
+.doctor-chat-header {
+    height: 88px;
+    border-radius: 0 0 18px 18px;
+}
+
+.doctor-chat-profile {
+    top: 17px;
+    left: clamp(18px, 5vw, 36px);
+}
+
+.doctor-chat-stream {
+    inset: 88px 0 calc(78px + 84px + env(safe-area-inset-bottom, 0px));
+    padding: 18px clamp(14px, 5vw, 36px);
+}
+
+.doctor-chat-screen .doctor-chat-stream {
+    gap: 16px;
+    padding: 18px clamp(14px, 5vw, 36px);
+}
+
+.doctor-chat-screen .chat-outgoing-message,
+.doctor-chat-screen .chat-incoming-message,
+.chat-outgoing-message,
+.chat-incoming-message {
+    max-width: min(78%, 640px);
+    padding: 11px 14px;
+}
+
+.doctor-chat-screen .chat-outgoing-message {
+    align-self: flex-end;
+    margin: 0 15px 0 auto;
+    border: 0;
+    border-radius: 19px 19px 5px 19px;
+    background: #172257;
+    color: #fff;
+    box-shadow: none;
+}
+
+.doctor-chat-screen .chat-incoming-message {
+    align-self: flex-start;
+    margin: 0 auto 0 15px;
+    border: 1px solid #dce5e6;
+    border-radius: 19px 19px 19px 5px;
+    background: #f2f5f3;
+    color: #1b1b1f;
+    box-shadow: none;
+}
+
+.doctor-chat-screen .client-question-message::after {
+    right: auto;
+    left: -12px;
+    border-right: 20px solid #f2f5f3;
+    border-left: 0;
+}
+
+.doctor-chat-screen .doctor-reply-message::after {
+    right: -10px;
+    left: auto;
+    border-right: 0;
+    border-left: 17px solid #172257;
+}
+
+.doctor-chat-composer {
+    right: 0;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    height: 84px;
+    align-items: center;
+    padding: 12px 16px;
+    border: 0;
+    border-top: 1px solid #e2eae5;
+    border-radius: 0;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 -4px 14px rgb(16 43 61 / 7%);
+}
+
+.doctor-chat-composer .chat-input-wrap,
+.doctor-chat-composer .chat-input-wrap > input[type='text'],
+.doctor-chat-composer .chat-attachment-button,
+.doctor-chat-composer .chat-camera-button,
+.doctor-chat-composer .chat-send-button {
+    height: 46px;
+}
+
+.doctor-chat-composer .chat-input-wrap > input[type='text'] {
+    border: 1px solid #d5e0dc;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.doctor-chat-composer .chat-input-wrap > input[type='text']:focus {
+    border-color: #43815f;
+}
+
+.doctor-chat-composer .chat-attachment-button,
+.doctor-chat-composer .chat-camera-button {
+    top: 2px;
+}
+
+.doctor-chat-page:not(.cs-chat-page) .doctor-chat-stream {
+    inset-block-end: calc(78px + 84px + env(safe-area-inset-bottom, 0px));
+}
+
+.doctor-chat-page:not(.cs-chat-page) .doctor-chat-composer {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+}
+
+.toko-page .product-card,
+.checkout-page .checkout-product-card {
+    overflow: hidden;
+}
+
+.beranda-screen,
+.home-screen,
+.order-confirm-screen,
+.address-picker-screen,
+.auth-screen {
+    background-clip: padding-box;
+}
+
+@media (min-width: 640px) {
+    .auth-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+    }
+
+    .auth-screen {
+        display: grid;
+        width: min(100%, 1100px);
+        height: min(820px, calc(100dvh - 48px));
+        min-height: 0;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        grid-template-rows: 88px minmax(0, 1fr) 88px;
+        overflow: hidden;
+        border: 1px solid #e2eae5;
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgb(16 43 61 / 14%);
+    }
+
+    .auth-header {
+        height: auto;
+        min-height: 0;
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding: 0 24px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .auth-header h1 {
+        margin: 0;
+    }
+
+    .auth-brand {
+        min-height: 0;
+        grid-column: 1;
+        grid-row: 2;
+        padding: 32px;
+    }
+
+    .auth-main {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: center;
+        justify-content: center;
+        padding: 40px clamp(32px, 6vw, 88px);
+    }
+
+    .auth-fields {
+        gap: 18px;
+    }
+
+    .auth-input {
+        height: 52px;
+    }
+
+    .auth-submit {
+        min-height: 54px;
+        margin-top: 30px;
+    }
+
+    .auth-footer {
+        min-height: 0;
+        grid-column: 1 / -1;
+        grid-row: 3;
+        border-radius: 18px 18px 0 0;
+    }
+}
+
+@media (min-width: 760px) {
+    body.beranda-page,
+    body.auth-page,
+    body.order-confirm-page,
+    body.address-picker-page {
+        min-height: 100dvh;
+        background-color: #f2f6f3;
+    }
+
+    body.beranda-page {
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+    }
+
+    body.beranda-page .beranda-screen,
+    body.beranda-page .home-screen {
+        width: min(100%, 1280px);
+        height: min(920px, calc(100dvh - 48px));
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid #e4ebe7;
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgb(16 43 61 / 12%);
+    }
+
+    body.auth-page .auth-screen,
+    body.order-confirm-page .order-confirm-screen,
+    body.address-picker-page .address-picker-screen {
+        width: min(100%, 1100px);
+        height: min(920px, calc(100dvh - 48px));
+        margin: 0 auto;
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgb(16 43 61 / 12%);
+    }
+
+    .beranda-page .beranda-bottom-nav {
+        padding-right: clamp(18px, 4vw, 56px);
+        padding-left: clamp(18px, 4vw, 56px);
+    }
+
+    .home-content {
+        padding-right: clamp(32px, 5vw, 72px);
+        padding-left: clamp(32px, 5vw, 72px);
+    }
+
+    .home-promo {
+        height: clamp(165px, 20vh, 220px);
+    }
+
+    .home-promo-content {
+        max-width: 620px;
+    }
+
+    .home-category-panel {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .toko-page .beranda-content,
+    .checkout-page .checkout-content {
+        padding-right: clamp(28px, 4vw, 56px);
+        padding-left: clamp(28px, 4vw, 56px);
+    }
+
+    .toko-page .product-grid,
+    .checkout-page .checkout-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .toko-page .product-card,
+    .checkout-page .checkout-product-card {
+        min-width: 0;
+        min-height: 340px;
+    }
+
+    .toko-page .product-details {
+        min-height: 206px;
+    }
+
+    .consultation-content {
+        right: auto;
+        left: 50%;
+        width: min(100%, 1100px);
+        padding-right: 36px;
+        padding-left: 36px;
+        transform: translateX(-50%);
+    }
+
+    .doctor-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .doctor-card {
+        width: 100%;
+    }
+
+    .doctor-chat {
+        width: min(230px, calc(100% - 144px));
+    }
+
+    .doctor-chat-stream {
+        inset: 88px 0 calc(78px + 84px);
+        width: min(100%, 1280px);
+        margin: 0 auto;
+        padding: 24px clamp(24px, 8vw, 120px);
+    }
+
+    .doctor-chat-screen .doctor-chat-stream {
+        padding-right: clamp(24px, 8vw, 120px);
+        padding-left: clamp(24px, 8vw, 120px);
+    }
+
+    .doctor-chat-header {
+        height: 88px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .doctor-chat-profile {
+        left: clamp(24px, 6vw, 76px);
+        height: 54px;
+    }
+
+    .doctor-chat-composer {
+        width: min(100%, 1100px);
+        margin: 0 auto;
+        padding: 12px 28px;
+    }
+
+    .customer-service-content {
+        inset: 120px 0 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 24px;
+        padding: 28px clamp(28px, 5vw, 64px);
+    }
+
+    .customer-service-content::after {
+        display: none;
+    }
+
+    .customer-service-hero {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        min-height: 230px;
+        grid-column: 1;
+        padding: 24px;
+        transform: none;
+        border-radius: 18px;
+    }
+
+    .customer-service-hero h2,
+    .customer-service-hero p {
+        width: auto;
+    }
+
+    .customer-service-chat-button {
+        width: calc(100% - 32px);
+    }
+
+    .customer-service-quick,
+    .customer-service-faq {
+        position: relative;
+        grid-column: 2;
+    }
+
+    .customer-service-quick > h2,
+    .customer-service-faq > h2 {
+        position: static;
+        margin: 0 0 12px;
+    }
+
+    .quick-help-grid,
+    .faq-list {
+        position: static;
+        width: 100%;
+        transform: none;
+    }
+
+    .quick-help-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .quick-help-card {
+        min-height: 132px;
+        height: auto;
+        padding: 18px 14px;
+    }
+
+    .faq-list {
+        gap: 10px;
+    }
+
+    .customer-service-faq {
+        grid-column: 1 / -1;
+    }
+
+    .doctor-inbox-list {
+        inset-inline: auto;
+        left: 50%;
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+        width: min(100%, 1100px);
+        padding-right: 36px;
+        padding-left: 36px;
+        transform: translateX(-50%);
+    }
+
+    .doctor-inbox-card {
+        width: 100%;
+        max-width: 680px;
+        min-height: 144px;
+    }
+
+    .profile-page .doctor-profile-content {
+        right: auto;
+        left: 50%;
+        width: min(100%, 820px);
+        transform: translateX(-50%);
+    }
+
+    .profile-page .doctor-profile-form {
+        width: min(100%, 760px);
+        margin: 0 auto;
+    }
+
+    .admin-store-page .admin-store-content,
+    .admin-product-form-page .admin-product-form-content {
+        padding-right: clamp(24px, 4vw, 56px);
+        padding-left: clamp(24px, 4vw, 56px);
+    }
+}
+
+@media (min-width: 640px) and (max-height: 700px) {
+    .auth-page {
+        align-items: flex-start;
+    }
+
+    .auth-screen {
+        height: auto;
+        min-height: calc(100dvh - 48px);
+    }
+
+    .auth-main {
+        overflow-y: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+body {
+    background-color: #f5f8f6;
+    background-image: var(--motif-background);
+    background-position: left top;
+    background-repeat: repeat;
+    background-size: 320px auto;
+}
+
+body.beranda-page,
+body.auth-page,
+body.order-confirm-page,
+body.address-picker-page {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+}
+
+body.beranda-page .beranda-screen,
+body.beranda-page .home-screen,
+body.auth-page .auth-screen,
+body.order-confirm-page .order-confirm-screen,
+body.address-picker-page .address-picker-screen {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.toko-page.beranda-page .beranda-screen:not(.medicine-info-screen),
+body.profile-page.beranda-page .profile-screen:not(.doctor-profile-screen) {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.auth-page {
+    display: block;
+}
+
+body.auth-page .auth-screen {
+    background-color: #fff;
+    background-image: var(--motif-background);
+    background-position: left top;
+    background-repeat: repeat;
+    background-size: 320px auto;
+}
+
+body.order-confirm-page,
+body.address-picker-page {
+    display: block;
+}
+
+body.beranda-page :is(
+    .beranda-screen,
+    .home-screen,
+    .product-detail-screen,
+    .consultation-screen,
+    .history-screen,
+    .profile-screen,
+    .customer-service-screen,
+    .doctor-chat-screen,
+    .doctor-inbox-screen,
+    .admin-store-screen,
+    .admin-product-form-screen
+),
+body.order-confirm-page .order-confirm-screen,
+body.address-picker-page .address-picker-screen {
+    background-color: #fff;
+    background-image: var(--motif-background);
+    background-position: left top;
+    background-repeat: repeat;
+    background-size: 320px auto;
+}
+
+body.toko-page.beranda-page .beranda-screen:not(.medicine-info-screen),
+body.profile-page.beranda-page .profile-screen:not(.doctor-profile-screen) {
+    background-color: #fff;
+    background-image: var(--motif-background);
+    background-position: left top;
+    background-repeat: repeat;
+    background-size: 320px auto;
+}
+
+body.beranda-page .beranda-header,
+body.beranda-page .home-header,
+body.beranda-page .consultation-header,
+body.beranda-page .history-header,
+body.beranda-page .profile-header,
+body.beranda-page .customer-service-header,
+body.beranda-page .doctor-chat-header,
+body.beranda-page .doctor-inbox-header,
+body.beranda-page .admin-store-header,
+body.beranda-page .admin-form-header,
+body.beranda-page .checkout-header,
+body.beranda-page .product-detail-header,
+body.order-confirm-page .order-confirm-header,
+body.address-picker-page .address-picker-header,
+body.auth-page .auth-header {
+    inset-block-start: 0;
+    width: 100%;
+    background: var(--header-gradient);
+}
+
+body.beranda-page .beranda-bottom-nav,
+body.beranda-page .doctor-portal-nav {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}

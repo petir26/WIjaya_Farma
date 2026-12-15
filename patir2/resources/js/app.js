@@ -44,15 +44,14 @@ document.querySelectorAll('[data-demo-auth]').forEach((form) => {
     });
 });
 
-// Interactive Bottom Navigation Tabs
 document.querySelectorAll('.beranda-bottom-nav .nav-tab').forEach((tab) => {
     tab.addEventListener('click', (event) => {
         const href = tab.getAttribute('href');
         if (href && href.startsWith('#')) {
             event.preventDefault();
-            document.querySelectorAll('.beranda-bottom-nav .nav-tab').forEach((t) => {
-                t.classList.remove('active');
-                t.removeAttribute('aria-current');
+            document.querySelectorAll('.beranda-bottom-nav .nav-tab').forEach((item) => {
+                item.classList.remove('active');
+                item.removeAttribute('aria-current');
             });
             tab.classList.add('active');
             tab.setAttribute('aria-current', 'page');

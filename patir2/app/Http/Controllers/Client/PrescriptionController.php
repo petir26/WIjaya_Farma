@@ -8,7 +8,6 @@ use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PrescriptionController extends Controller
@@ -21,10 +20,11 @@ class PrescriptionController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'product_id' => ['required', 'integer', Rule::exists('products', 'id')->where('requires_prescription', true)],
+            'product_id' => ['required', 'integer', 'exists:products,id'],
             'file' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
         ]);
-        $product = Product::query()->whereKey($data['product_id'])->where('requires_prescription', true)->firstOrFail();
+        $product = Product::query()->findOrFail($data['product_id']);
+        abort_unless($request->user()->cartItems()->where('product_id', $product->id)->exists(), 404);
         $file = $request->file('file');
         $path = $file->store('prescriptions/' . $request->user()->id, 'local');
         $prescription = $request->user()->prescriptions()->create([

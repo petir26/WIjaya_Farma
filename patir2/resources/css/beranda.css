@@ -693,6 +693,19 @@ body.order-confirm-page { display: flex; min-width: 320px; min-height: 100vh; al
 .gopay-badge { background: #08a4b5; font-size: 14px; font-weight: 700; }
 .payment-qris-logo { display: block; width: 25px; height: 25px; flex: 0 0 25px; object-fit: contain; }
 .payment-card > button { min-width: 100px; height: 34px; padding: 0 10px; border: 1px solid #121f4d; border-radius: 17px; background: #fff; color: #121f4d; font: 600 12px var(--font-jakarta); cursor: pointer; }
+.prescription-help { margin: 1px 0 9px; color: #616673; font-size: 10px; line-height: 1.45; }
+.prescription-upload-list { display: grid; gap: 8px; }
+.prescription-upload-item { display: grid; gap: 5px; }
+.prescription-product-name { color: #616673; font-size: 10px; font-weight: 600; }
+.prescription-upload-card { position: relative; display: flex; min-height: 83px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; overflow: hidden; border: 1px solid #dee3eb; border-radius: 16px; background: #fff; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.prescription-upload-card:hover, .prescription-upload-card:focus-within { border-color: #8799bb; background: #fbfcff; }
+.prescription-upload-copy { display: grid; min-width: 0; gap: 5px; }
+.prescription-upload-copy strong { overflow: hidden; color: #1a1c24; font-size: 11px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.prescription-upload-copy small { color: #737e8e; font-size: 9px; line-height: 1.4; }
+.prescription-paperclip { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 10px; background: #f2f4f8; color: #536179; }
+.prescription-paperclip svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.prescription-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+.prescription-upload-status-error { color: #ae2737 !important; }
 .confirm-total { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
 .confirm-total .confirm-eyebrow { height: 17px; line-height: 17px; }
 .confirm-total > div > span { color: #1a1c24; font-size: 14px; line-height: 20px; }
@@ -706,6 +719,44 @@ body.order-confirm-page { display: flex; min-width: 320px; min-height: 100vh; al
 .payment-choice { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 0; border: 0; border-bottom: 1px solid #eef0f5; background: #fff; color: #1a1c24; font: 600 14px var(--font-jakarta); text-align: left; cursor: pointer; }
 .payment-choice span { margin-left: auto; font-size: 22px; }
 .action-dialog-cancel { display: block; min-width: 90px; margin: 16px 0 0 auto; padding: 9px 15px; border: 0; border-radius: 12px; background: #121f4d; color: #fff; font: 600 13px var(--font-jakarta); cursor: pointer; }
+
+/* Checkout payment picker */
+.checkout-action-dialog#payment-dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: min(86dvh, 680px); margin: 0; padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; border: 0; border-radius: 24px 24px 0 0; background: #fbfcfe; box-shadow: 0 -12px 44px rgb(18 31 77 / 16%); color: #1a1c24; }
+.checkout-action-dialog#payment-dialog::backdrop { background: rgb(12 20 51 / 56%); backdrop-filter: blur(2px); }
+.payment-dialog-handle { width: 42px; height: 4px; margin: 0 auto 17px; border-radius: 5px; background: #d8dde6; }
+.payment-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.payment-dialog-eyebrow { color: #798396; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.checkout-action-dialog#payment-dialog h2 { margin: 5px 0 4px; color: #10183f; font-size: 18px; line-height: 1.35; }
+.payment-dialog-heading p { margin: 0; color: #737e8e; font-size: 11px; line-height: 1.5; }
+.payment-dialog-close { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border: 0; border-radius: 50%; background: #f0f2f6; color: #687283; font-size: 21px; line-height: 1; cursor: pointer; }
+.payment-choice-list { display: grid; gap: 9px; }
+.checkout-action-dialog#payment-dialog .payment-choice { display: flex; min-height: 66px; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid #e0e6ef; border-radius: 14px; background: #fff; color: #1a1c24; font: inherit; text-align: left; cursor: pointer; transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+.checkout-action-dialog#payment-dialog .payment-choice:hover { border-color: #aebbd2; }
+.checkout-action-dialog#payment-dialog .payment-choice.is-selected { border-color: #263f7e; background: #f6f8fd; box-shadow: 0 0 0 2px rgb(38 74 143 / 9%); }
+.checkout-action-dialog#payment-dialog .payment-badge, .checkout-action-dialog#payment-dialog .payment-qris-logo { width: 36px; height: 36px; flex-basis: 36px; }
+.checkout-action-dialog#payment-dialog .ovo-badge { font-size: 10px; }
+.checkout-action-dialog#payment-dialog .gopay-badge { font-size: 17px; }
+.payment-choice-copy { display: grid; flex: 1; gap: 4px; }
+.payment-choice-copy strong { color: #1a1c24; font-size: 12px; font-weight: 700; }
+.payment-choice-copy small { color: #737e8e; font-size: 9px; line-height: 1.4; }
+.payment-choice-indicator { display: grid; width: 18px; height: 18px; flex: 0 0 18px; place-items: center; border: 1.5px solid #b9c2d0; border-radius: 50%; }
+.payment-choice.is-selected .payment-choice-indicator { border-color: #264a8f; background: #264a8f; }
+.payment-choice.is-selected .payment-choice-indicator::after { width: 7px; height: 4px; border-bottom: 1.5px solid #fff; border-left: 1.5px solid #fff; content: ''; transform: translateY(-1px) rotate(-45deg); }
+.payment-dialog-confirm { display: block; width: 100%; min-height: 46px; margin-top: 17px; border: 0; border-radius: 13px; background: #10183f; color: #fff; font: 700 12px var(--font-jakarta); cursor: pointer; }
+.payment-dialog-confirm:disabled { background: #d9dee8; color: #8992a0; cursor: not-allowed; }
+.payment-dialog-cancel { display: block; min-width: 100px; min-height: 38px; margin: 8px auto 0; border: 0; background: transparent; color: #687283; font: 600 11px var(--font-jakarta); cursor: pointer; }
+
+@media (min-width: 760px) {
+    .checkout-action-dialog#payment-dialog { inset: 50% auto auto 50%; width: min(460px, calc(100% - 40px)); max-height: min(82dvh, 680px); margin: 0; padding: 22px; border-radius: 24px; transform: translate(-50%, -50%); box-shadow: 0 22px 70px rgb(18 31 77 / 23%); }
+    .payment-dialog-handle { display: none; }
+    .payment-dialog-heading { margin-bottom: 20px; }
+    .checkout-action-dialog#payment-dialog h2 { font-size: 20px; }
+    .payment-dialog-heading p { font-size: 12px; }
+    .checkout-action-dialog#payment-dialog .payment-choice { min-height: 72px; padding: 13px 14px; }
+    .payment-choice-copy strong { font-size: 13px; }
+    .payment-choice-copy small { font-size: 10px; }
+    .payment-dialog-confirm { min-height: 50px; margin-top: 20px; font-size: 13px; }
+}
 
 /* QRIS Payment Modal */
 .qr-payment-dialog {

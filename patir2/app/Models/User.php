@@ -27,6 +27,9 @@ class User extends Authenticatable
         'weight_kg',
         'height_cm',
         'medical_history',
+        'doctor_specialty',
+        'doctor_photo_path',
+        'doctor_is_active',
         'password',
     ];
 
@@ -48,6 +51,11 @@ class User extends Authenticatable
     public function reviews()
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function doctorReviews()
+    {
+        return $this->hasMany(DoctorReview::class, 'doctor_id');
     }
 
     public function customerServiceMessages()
@@ -87,6 +95,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'weight_kg' => 'decimal:2',
             'height_cm' => 'decimal:2',
+            'doctor_is_active' => 'boolean',
         ];
     }
 }
