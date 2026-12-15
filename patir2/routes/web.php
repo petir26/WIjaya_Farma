@@ -57,6 +57,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/chat', [AdminCustomerServiceController::class, 'index'])->name('chat');
     Route::get('/chat/{user}', [AdminCustomerServiceController::class, 'show'])->name('chat.show');
     Route::post('/chat/{user}/balas', [AdminCustomerServiceController::class, 'reply'])->name('chat.reply');
+    Route::get('/chat/lampiran/{message}', [AdminCustomerServiceController::class, 'attachment'])->name('chat.attachment');
     Route::get('/profil', [AdminProfileController::class, 'edit'])->name('profile');
     Route::patch('/profil', [AdminProfileController::class, 'update'])->name('profile.update');
     Route::get('/obat/tambah', [AdminProductController::class, 'create'])->name('products.create');
@@ -201,6 +202,7 @@ Route::get('/konsultasi', function (Request $request) {
         Route::get('/doctors/{doctorSlug}/reviews', [DoctorReviewController::class, 'index'])->name('doctors.reviews.index');
         Route::get('/customer-service/messages', [CustomerServiceController::class, 'index'])->name('customer-service.index');
         Route::post('/customer-service/messages', [CustomerServiceController::class, 'store'])->name('customer-service.store');
+        Route::get('/customer-service/messages/{message}/attachment', [CustomerServiceController::class, 'attachment'])->name('customer-service.attachment');
         Route::delete('/customer-service/messages/{message}', [CustomerServiceController::class, 'destroy'])->name('customer-service.destroy');
     });
 });

@@ -7,7 +7,9 @@ use App\Models\CustomerServiceMessage;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CustomerServiceController extends Controller
 {
@@ -55,5 +57,12 @@ class CustomerServiceController extends Controller
 
         return redirect()->route('admin.chat.show', $user)->withFragment('message-'.$message->id)
             ->with('status', 'Balasan chat berhasil dikirim.');
+    }
+
+    public function attachment(CustomerServiceMessage $message): StreamedResponse
+    {
+        abort_unless($message->attachment_path && Storage::disk('local')->exists($message->attachment_path), 404);
+
+        return Storage::disk('local')->response($message->attachment_path);
     }
 }
